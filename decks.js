@@ -24,7 +24,7 @@ const memoryHints={ch:'CH comes from Confoederatio Helvetica.',de:'Think Deutsch
 function domainCard(group,[code,name],example='info'){
  const near=shuffle(group.filter(([k])=>k!==code)).sort(([a],[b])=>Number(b[0]===code[0])-Number(a[0]===code[0])).slice(0,3)
  const [other,place]=near[0]
- return card(3,code,'.'+code,'Which place owns this country code?',name,
+ return card(3,code,'.'+code,'Which place is this domain assigned to?',name,
   '.'+code+' is assigned to '+name+'. '+(memoryHints[code]||'Compare .'+other+' for '+place+'.')+' A domain alone cannot prove where a sign stands.',
   [name,...near.map(x=>x[1])],'<div class="webcard"><small>WEB ADDRESS</small>'+example+'.<b>'+code+'</b></div>',{country:name})
 }

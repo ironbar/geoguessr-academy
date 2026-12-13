@@ -92,7 +92,7 @@ function menu(i){
  (i===0?decks.map(([name,size,detail],j)=>'<a class="deck" href="#scripts/play/'+j+'"><strong>'+name+' →</strong><small>'+size+'</small><small>'+detail+'</small></a>').join(''):
  '<a class="deck" href="#'+id+'/play"><strong>'+(groups.length?'Mix topics':i===9?'Start session':i===10?'Start review':i===11?'Start assessment':'Start practice')+' →</strong></a>'+
  groups.map((g,j)=>'<a class="deck" href="#'+id+'/play/'+(j+1)+'">'+g+' →</a>').join(''))+
- '<small>Read the explanation after each choice. Retry your misses at the end.</small>'
+ (i===11?'<small>Read the explanation after each choice. You can review mistakes in the summary, but each assessment item is scored only once.</small>':'<small>Read the explanation after each choice. Retry your misses at the end.</small>')
 }
 function moreGuide(i){
  const bank=practiceBank(i)
