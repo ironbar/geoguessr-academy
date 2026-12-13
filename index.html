@@ -1,0 +1,146 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Signspotter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7ef;color:#173d35;font:16px Arial,sans-serif}header,main{margin:auto;width:min(92%,710px)}header,.row,button,header b{display:flex;align-items:center;justify-content:space-between}header{height:84px}header b{font-size:24px;letter-spacing:-1.2px;gap:10px}button,select{cursor:pointer;font:inherit;font-weight:600;color:inherit;background:#fffefa;border:1px solid #d4d8cc;border-radius:13px;padding:13px}header button,select{font-size:14px;padding:9px 12px}header button{gap:7px}main{padding-bottom:32px}.row{gap:8px;font-size:14px;font-weight:bold}#bar{display:flex;gap:5px;margin:14px 0 20px}#bar i{flex:1;background:#dee2d7;height:6px;border-radius:6px}#scene{grid-template-columns:minmax(0,1fr);height:clamp(230px,34vh,328px);position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(#82c7cf,#fbe6b3 61%,#f1ac76);display:grid;place-items:center}#scene svg{position:absolute;width:100%;height:100%}#board{background:linear-gradient(120deg,#096851,#005344);border:4px solid #fcfff1;box-shadow:0 0 0 4px #12483e,0 8px 10px #1228,inset 0 1px 5px #0004;border-radius:12px;color:white;display:flex;align-items:center;gap:clamp(12px,3vw,30px);padding:16px 6%;position:relative;bottom:4%;min-width:55%;justify-content:space-around;text-align:center}#words{font-weight:bold;white-space:nowrap;line-height:1.55}#words div+div{font-size:.64em}#arrow{background:white;width:1em;height:1em;clip-path:polygon(0 40%,62% 40%,37% 15%,52% 0,100% 50%,52% 100%,37% 85%,62% 60%,0 60%);font-size:clamp(31px,6vw,54px)}#poles{position:absolute;inset:50% 34% 0;display:flex;justify-content:space-between}#poles i{width:12px;background:linear-gradient(90deg,#566964,#dee2d8,#899994,#455451)}
+h1{letter-spacing:-.8px;font-size:clamp(22px,4vw,30px);margin:24px 0 16px}#options{display:grid;grid-template-columns:1fr 1fr;gap:12px}#options button{justify-content:start;gap:12px;min-height:66px;text-align:left;box-shadow:0 3px #dfe2d8}button span{padding:6px 9px;background:#eef0e8;font: bold 14px monospace;border-radius:7px}button:disabled{cursor:default;opacity:1}button:enabled:hover{border-color:#177359}button.good,#feedback.good{background:#daf1de;border-color:#268354}button.bad,#feedback.bad{background:#ffe5db;color:#873526;border-color:#cc694b}#feedback{padding:15px;border-radius:14px;margin-top:15px;line-height:1.45}#feedback p{margin:6px 0 0}#next{background:#124f41;color:white;justify-content:center;width:100%;margin-top:14px;padding:16px}dialog{color:inherit;background:#faf9f2;border:0;border-radius:18px;width:min(92%,590px);max-height:85vh;line-height:1.5}dialog::backdrop{background:#112f2dcc}article{border-top:1px solid #ddd;padding:16px 0}small{display:block;color:#566b62;margin:8px 0}#note{text-align:center;margin-top:20px} [hidden]{display:none!important}
+@media(max-width:540px){header{height:68px}header b{font-size:21px}#options{gap:9px}#options button{font-size:15px;gap:7px;padding:9px;min-height:60px}#scene{grid-template-columns:minmax(0,1fr);height:clamp(195px,29vh,265px)}#bar{margin:10px 0 14px}h1{margin:19px 0 13px}select{max-width:34%;font-size:13px;padding:9px 4px}.row{font-size:13px}}
+#options small{font-size:13px;font-weight:400;line-height:1.3;margin:4px 0 0}#options div{min-width:0;overflow-wrap:anywhere}</style>
+<header><b><svg width="35" height="35" viewBox="0 0 36 36"><rect x="6" y="6" width="24" height="24" rx="3" fill="#ffbf36" stroke="#193d32" stroke-width="2" transform="rotate(45 18 18)"/><path d="M15 27V17Q15 14 18 14H24M19 9L24 14 19 19" fill="none" stroke="#193d32" stroke-width="3"/></svg>Signspotter</b><button onclick="guide.showModal()"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 5Q6 2 1 4V17Q6 15 10 18Q14 15 19 17V4Q14 2 10 5V18"/></svg>Field guide</button></header>
+<main><div class=row><select id=level aria-label="Deck"><option>Worldwide</option><option>Starter</option><option>Harder clues</option></select><div id=count></div><div id=score></div></div><div id=bar></div>
+<section id=scene><svg viewBox="0 0 720 320" preserveAspectRatio="none" id=land></svg><div id=poles><i></i><i></i></div><div id=board><div id=words></div><div id=arrow></div></div></section>
+<h1 id=question></h1><div id=options></div><div id=feedback aria-live=polite hidden></div><button id=next hidden></button><small id=note></small></main>
+<dialog id=guide><div class=row><h2>Field guide</h2><button onclick="guide.close()">Close</button></div>Start with the top line. Check the shapes, then use the other lines to narrow down the country. These are common matches and example locations, not exhaustive lists.<p><select id=filter aria-label="Filter guide"><option>All scripts</option></select></p><div id=entries></div></dialog>
+<script>
+const data=`
+Hangul|South Korea|부산역/Busan Station;도서관;시청/City Hall|Look for circles like ㅇ and ㅎ packed into square syllable blocks with straight strokes. Think Korea.
+Hiragana|Japan|ひろしま;さいたま/Saitama;おおさか|The flowing curves of hiragana like ま and さ stand out against angular kanji. Kana are a strong clue for Japan.
+Greek|Greece,Cyprus|Έξοδος/Exit;Λιμάνι;Κέντρο/Center|Look for λ, δ and the final ς. Greek with English also occurs in Cyprus.
+Georgian|Georgia|გასასვლელი/Exit;ცენტრი/Center;სადგური|Look for repeated rounded loops like ს and little tails below the line. Modern Georgian has a very even, curly rhythm.
+Armenian|Armenia|Ելք/Exit;Կենտրոն;Մուտք/Entrance|Look for rows of upright stems with U-shaped bottoms like տ and ա. Compare the rounder loops of Georgian.
+Thai|Thailand|ทางออก/Exit;เชียงใหม่/Chiang Mai;สนามบิน|Look for tiny circular heads on tall narrow letters and marks floating above. Compare ทาง with the more sweeping Lao ທາງ.
+Lao|Laos|ທາງອອກ/Exit;ຕະຫຼາດ;ສະໜາມບິນ|Compare ທາງ with Thai ทาง. Lao often has wider bowls and sweeping curves. Tiny loops alone fit both.
+Khmer|Cambodia|ច្រកចេញ/Exit;ផ្សារ;ភ្នំពេញ/Phnom Penh|Look for ornate little crowns and consonants tucked below the main row. Khmer often looks densely stacked.
+Burmese|Myanmar|ထွက်ပေါက်/Exit;ရန်ကုန်/Yangon;ဈေး|Repeated nearly complete circles, often with smaller circles attached, are a good clue for Myanmar.
+Sinhala|Sri Lanka|කොළඹ/கொழும்பு/Colombo;මහනුවර/கண்டி/Kandy;ගාල්ල/காலி/Galle|Look for rounded, curling shapes on top. Sinhala with the more angular Tamil below and English last strongly suggests Sri Lanka.
+Tamil|India,Sri Lanka|வெளியேறு;சந்தை;பேருந்து நிலையம்|Look for boxy loops mixed with curves and dots above letters. Tamil is common in southern India and Sri Lanka.
+Devanagari|India,Nepal|बजार;विद्यालय;अस्पताल/Hospital|A horizontal roof joins letters within words. Look for straight stems like the ones in प and ल. Hindi and Nepali both use it.
+Bengali|Bangladesh,India|বাজার;বিদ্যালয়;হাসপাতাল/Hospital|Like Devanagari it has a roof. Look below it for pointed triangular shapes like ব and র. Think Bangladesh or eastern India.
+Gujarati|India|બજાર;બહાર/Exit;શાળા|Compare Gujarati બ with Devanagari ब. Similar forms, but Gujarati usually lacks the continuous roof. Think western India.
+Kannada|India|ಬೆಂಗಳೂರು/Bengaluru;ಮಾರುಕಟ್ಟೆ;ನಿಲ್ದಾಣ|Look for round bowls with short flat caps like ಕ. Compare Telugu క with its check-shaped top. Think Karnataka.
+Malayalam|India|കൊച്ചി/Kochi;വിപണി;പാലം/Bridge|Wide curling letters like മ and യ often look like several linked loops. Think Kerala in southwestern India.
+Hebrew|Israel|חיפה/حيفا/Haifa;יציאה/خروج/Exit;נצרת/الناصرة/Nazareth|Hebrew letters are separate and square with heavy top strokes. Hebrew above connected Arabic and Latin lettering strongly suggests Israel.
+Arabic|Jordan,United Arab Emirates,Qatar,Oman,Saudi Arabia,Egypt,Kuwait,Bahrain|مخرج/Exit;المطار/Airport;وسط المدينة/City Center|Look for connected strokes running right to left, tall spikes and dots above and below. English underneath still leaves many countries possible.
+Arabic|Morocco,Tunisia,Algeria|المطار/Aéroport;وسط المدينة/Centre ville;خروج/Sortie|Connected letters and grouped dots identify Arabic. French underneath points toward North Africa.
+Cyrillic|Ukraine|Київ/Kyiv;Миколаїв;Ізмаїл/Izmail|The two dots on Ї are a strong Ukrainian clue among Cyrillic signs. Check for Cyrillic letters around it.
+Cyrillic|Serbia|Крагујевац/Kragujevac;Чачак/Čačak;Ниш/Niš|Matching Cyrillic and Latin names with pairs like Ч and Č or Ш and Š are common in Serbia. Nearby countries also use both scripts.
+Cyrillic|Russia,Bulgaria|Парк;Музей;Аптека|Look for П, И, Я or Ц. Several countries share Cyrillic, so short words rarely settle the country.
+Latin|Vietnam|Đà Nẵng;Bến xe;Cầu vượt|Look for tone marks stacked on accented vowels like ế or ượ. Đ together with these marks is a strong Vietnamese clue.
+Latin|Poland|Łódź;Gdańsk;Przejście|Look for Ł, ń or ś and clusters like prz. Several together strongly suggest Polish.
+Latin|Turkey|Çıkış;Eskişehir;Iğdır|Dotless ı, curved ğ and ş suggest Turkish. Similar letters occur in Azerbaijani too.
+Latin|Romania,Moldova|Ieșire;Piață;Stație|Look for commas beneath ș and ț, often with ă. Romanian is used in both Romania and Moldova.
+Han characters|Taiwan,Japan|出口;入口;公園|Dense square characters with many crossing strokes are shared by Chinese and Japanese. Look elsewhere for kana to support Japan. Traditional 園 also appears in Taiwan.
+Cyrillic|Mongolia|Өндөрхаан;Мөрөн;Өлгий|Ө looks like an O with a bar. Mongolian uses it, as does Kazakh. These town names are Mongolian.
+Cyrillic|Bulgaria|Велико Търново;Кърджали;Търговище|The hard sign ъ appears frequently inside Bulgarian words. In Russian it is much less common.
+Latin|Iceland|Þingvellir;Höfn í Hornafirði;Suðurland|Look for thorn Þ and eth ð. Thorn is especially helpful for spotting Icelandic.
+Latin|Czechia|Říčany;Přerov;Třeboň|An r with a small wedge, ř, is an excellent clue for Czech.
+Latin|Hungary|Győr;Főtér;Repülőtér|Double acute accents like ő and ű look like two parallel slashes. Think Hungary.
+`.trim().split('\n').map((r,i)=>{let [s,c,w,t]=r.split('|');return {s,c:c.split(','),w:w.split(';'),t,i}})
+land.innerHTML='<circle cx="590" cy="75" r="42" fill="#fff2bf"/><path fill="#fff8dc" opacity=".8" d="M20 73q18-12 36-9q28-41 60-5q26-6 49 14ZM420 39q22-11 34-9q20-24 44-2q25-1 36 11Z"/><path fill="#819fa0" d="M0 150L102 87 153 126 200 110 364 210 518 130 557 146 660 78 720 125V320H0"/><path fill="#fff1d7" d="M64 111L102 87 145 120 102 103 95 111 90 104ZM617 107L660 78 700 111 661 95 649 105 646 98Z"/><path fill="#4e8881" d="M0 117L176 198 385 246 558 192 720 137V320H0"/><path fill="#29675e" d="M0 197Q400 340 720 181V320H0"/>'
+for(let j=0;j<2;j++)for(let x=0;x<740;x+=9){let y=306- Math.abs(x-360)*.21+j*49,h=20+Math.random()*Math.abs(x-360)*.32;land.innerHTML+='<path fill="'+['#20574e','#123e38'][j]+'" transform="translate('+x+' '+y+') scale('+h/100+')" d="M0 -100L-16 -61H-9L-23 -32H-14L-30 0H30L14 -32H23L9 -61H16Z M-3 0h6v20h-6Z"/>'}
+land.innerHTML+='<path fill="#123e38" d="M0 260Q360 347 720 253V320H0"/>'
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[a[k],a[i]]=[a[i],a[k]]}return a},unique=a=>[...new Set(a)],scripts=unique(data.map(r=>r.s)),countries=unique(data.flatMap(r=>r.c))
+for(let s of scripts.sort())filter.add(new Option(s))
+function listGuide(){entries.innerHTML=data.filter(r=>!filter.selectedIndex||r.s===filter.value).map(r=>'<article><b>'+r.s+' · '+r.w[0].split('/')[0]+'</b><small>'+r.c.join(' · ')+'</small>'+r.t+'</article>').join('')}
+filter.onchange=listGuide;listGuide()
+let rounds,index,history,current,answers,locked,review
+const simple=[0,1,2,3,4,5,8,9,11,16,17,21,22]
+function start(misses){review=!!misses;let pool=data.filter(r=>!level.selectedIndex||simple.includes(r.i)===(level.selectedIndex===1))
+rounds=misses||shuffle(pool).slice(0,10).map((r,i)=>({r,sign:shuffle(r.w)[0],geo:Math.random()<.5||r.s==='Latin'}))
+index=0;history=[];show()}
+function stats(){count.textContent='Round '+Math.min(index+1,rounds.length)+' / '+rounds.length;score.textContent='✓ '+history.filter(Boolean).length+' correct';bar.innerHTML=rounds.map((_,i)=>'<i style="background:'+(i<history.length?history[i]?'#319669':'#d6704e':index===i?'#ffb42c':'')+'"></i>').join('')}
+function fit(){if(scene.hidden)return;let size=Math.min(58,scene.clientWidth*.11);words.style.fontSize=size+'px';while(size>13&&(board.offsetWidth>scene.clientWidth*.88||board.offsetHeight>scene.clientHeight*.79))words.style.fontSize=--size+'px'}
+onresize=fit
+function show(){locked=false;scene.hidden=false;feedback.hidden=next.hidden=true;stats()
+current=rounds[index];let {r,sign,geo}=current
+words.innerHTML=sign.split('/').map(w=>'<div dir=auto>'+w+'</div>').join('');fit()
+question.textContent=geo?'Where could you see this sign?':'Which script is on the top line?'
+note.textContent=geo?'Choose the country that fits the top line.':'Focus on the letter shapes in the first line.'
+answers=geo?r.c:[r.s]
+// Exclude shared scripts across the whole deck, including local uses
+// beyond the example signs. Ignore romanized translations on secondary lines.
+const extraUses={
+ Latin:['Serbia','Cyprus','India','Sri Lanka','Morocco','Tunisia','Algeria','Israel','United Arab Emirates','Qatar','Bahrain','Kuwait','Oman','Jordan','Egypt','Saudi Arabia','Armenia','Georgia','Nepal','Bangladesh','Myanmar','Ukraine','Russia','Mongolia'],
+ Arabic:['Israel','India','Bangladesh','Turkey','Thailand','Sri Lanka','Cyprus','Russia'],
+ Cyrillic:['Moldova','Romania','Poland','Greece','Cyprus','Israel','Armenia','Georgia'],
+ Bengali:['Nepal','Myanmar'],
+ Devanagari:['Bangladesh','Sri Lanka'],
+ Thai:['Laos','Cambodia'],
+ Lao:['Thailand'],
+ Khmer:['Thailand','Vietnam','Laos'],
+ Burmese:['Thailand'],
+ 'Han characters':['South Korea','Vietnam','Thailand','Myanmar','Cambodia','Laos'],
+ Hangul:['Japan'],
+ Greek:['Turkey','Egypt','Armenia','Ukraine','Russia','Georgia'],
+ Armenian:['Georgia','Russia','Turkey','Israel','Cyprus','Jordan','Ukraine'],
+ Georgian:['Armenia','Turkey','Russia']
+}
+const excluded=new Set([...data.filter(d=>d.s===r.s).flatMap(d=>d.c),...(extraUses[r.s]||[])])
+const target=shuffle(r.c)[0]
+const choices=[{country:target,script:r.s,v:geo?target:r.s}]
+// Approximate regional centers. Give country questions a stronger distance bias.
+const centers={
+ 'South Korea':[36,128],Japan:[36,138],Taiwan:[24,121],Greece:[39,22],Cyprus:[35,33],Georgia:[42,44],Armenia:[40,45],Thailand:[15,101],Laos:[18,103],Cambodia:[12,105],Myanmar:[21,96],'Sri Lanka':[7,81],India:[21,79],Nepal:[28,84],Bangladesh:[24,90],Israel:[32,35],Jordan:[31,36],'United Arab Emirates':[24,54],Qatar:[25,51],Oman:[21,57],'Saudi Arabia':[24,45],Egypt:[27,30],Kuwait:[29,48],Bahrain:[26,50],Morocco:[32,-6],Tunisia:[34,9],Algeria:[32,3],Ukraine:[49,32],Serbia:[44,21],Russia:[56,40],Bulgaria:[43,25],Vietnam:[16,107],Poland:[52,19],Turkey:[39,35],Romania:[46,25],Moldova:[47,29],Mongolia:[47,104],Iceland:[65,-19],Czechia:[50,15],Hungary:[47,19]
+}
+const families=[
+ ['Latin','Cyrillic','Greek','Armenian'],
+ ['Georgian','Armenian','Greek','Hebrew'],
+ ['Hangul','Hiragana','Han characters'],
+ ['Thai','Lao','Khmer','Burmese'],
+ ['Burmese','Sinhala','Kannada','Malayalam','Georgian'],
+ ['Tamil','Malayalam','Kannada','Sinhala'],
+ ['Bengali','Devanagari','Gujarati'],
+ ['Hebrew','Arabic','Armenian'],
+ ['Khmer','Bengali','Devanagari','Thai']
+]
+const twins=[['Thai','Lao'],['Devanagari','Bengali'],['Greek','Cyrillic'],['Sinhala','Burmese'],['Georgian','Armenian'],['Kannada','Malayalam'],['Hangul','Han characters']]
+const [lat,lon]=centers[target]
+const pool=[]
+const regionalLatin=['Slovenia','Austria','Albania']
+Object.assign(centers,{Slovenia:[46,15],Austria:[47,14],Albania:[41,20]})
+for(const script of scripts){
+ if(script===r.s)continue
+ const matches=g=>g.includes(r.s)&&g.includes(script)
+ const visual=twins.some(matches)?1.4:families.some(matches)?1:0
+ const locations=unique(data.filter(d=>d.s===script).flatMap(d=>d.c))
+ if(script==='Latin'&&r.s==='Cyrillic')locations.push(...regionalLatin)
+ for(const country of locations){
+  if(excluded.has(country))continue
+  const [y,x]=centers[country]
+  const distance=Math.hypot(y-lat,(x-lon)*Math.cos((y+lat)*Math.PI/360))
+  const regional=['Serbia','Bulgaria','Ukraine','Russia'].includes(target)&&['Hungary','Czechia','Turkey','Slovenia','Austria','Albania'].includes(country) ? .65 : 0
+  const score=regional+(geo?2.5:1.55)/(1+distance/15)+visual*(geo ? .75:1.25)+Math.random()*.48
+  pool.push({country,script,v:geo?country:script,score})
+ }
+}
+while(choices.length<4){
+ const rank=p=>p.score-(geo ? .42 : 0)*(choices.some(c=>c.script===p.script)?1:0)
+ const available=pool.filter(p=>!choices.some(c=>c.country===p.country||(!geo&&c.script===p.script)))
+ available.sort((a,b)=>rank(b)-rank(a))
+ choices.push(available[0])
+}
+options.innerHTML=''
+shuffle(choices).forEach(({v,country,script},i)=>{
+  let b=document.createElement('button')
+  b.innerHTML='<span>'+'ABCD'[i]+'</span><div>'+country+'<small>'+script+'</small></div>'
+  b.value=v
+  b.onclick=()=>guess(b)
+  options.append(b)
+})}
+function guess(b){if(locked)return;locked=true;let ok=answers.includes(b.value);history.push(ok);stats()
+for(let a of options.children){a.disabled=true;if(answers.includes(a.value))a.className='good';else if(a===b)a.className='bad'}
+let {r}=current;feedback.hidden=next.hidden=true;feedback.className=ok?'good':'bad';feedback.innerHTML='<b>'+(ok?'Correct!':'Look again')+' · '+r.s+'</b><p>'+r.t+'</p><small>'+r.c.join(' · ')+'</small>';feedback.hidden=next.hidden=false;note.textContent='';next.textContent=index+1===rounds.length?'See results →':'Next sign →';next.onclick=()=>{if(++index<rounds.length)show();else finish();scrollTo(0,0)};next.scrollIntoView({block:'nearest'})}
+function finish(){stats();scene.hidden=true;locked=true;options.innerHTML='';let missed=rounds.filter((_,i)=>!history[i]);question.textContent=history.filter(Boolean).length+' / '+rounds.length+' correct';feedback.className='good';feedback.innerHTML=missed.length?'<b>Worth another look</b>'+missed.map(({r,sign})=>'<article><b>'+sign.split('/')[0]+' · '+r.s+'</b><small>'+r.c.join(', ')+'</small>'+r.t+'</article>').join(''):'Perfect round! Try another set of signs.'
+if(missed.length){let b=document.createElement('button');b.textContent='Retry misses';b.onclick=()=>start(shuffle(missed));options.append(b)}
+next.textContent='New round →';next.onclick=()=>{start();scrollTo(0,0)}}
+level.onchange=()=>start();onkeydown=e=>{if(guide.open||e.target===level)return;if(!locked&&'abcd'.includes(e.key.toLowerCase()))options.children['abcd'.indexOf(e.key.toLowerCase())]?.click();else if(locked&&e.key==='Enter'){e.preventDefault();next.click()}}
+start()
+</script></html>
