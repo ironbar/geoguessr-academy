@@ -49,8 +49,8 @@ function illustration(kind,k){
   if(k==='vertical'){a+=rect(249,128,42,92,dark);for(let x=253;x<290;x+=13)a+=rect(x,128,6,92,yellow)}
   if(k==='stobie'){a+='<path d="M257 12H283L294 260H246Z" fill="#c6bca9"/>'+line('M257 10L246 260M283 10L294 260',dark,7);for(let y=27;y<258;y+=35)a+='<circle cx="270" cy="'+y+'" r="4" fill="#52585a"/>'}
   if(k==='holes')for(let y=51;y<249;y+=29)a+=rect(262,y,15,23,y<120?'#bde3e6':y<150?'#80ab83':'#477963',2)
-  if(k==='tag')a+=rect(257,154,25,38,blue)+txt(270,177,'36',11,white)
-  if(k==='brace')a+=line('M190 44L270 98 350 44',dark,6)+rect(261,109,18,148,'#686864')
+  if(k==='tag')a+='<path d="M248 25L270 1L292 25Z" fill="#192424"/>'
+  if(k==='brace')a+=rect(261,55,18,205,'#686864')
   if(k==='stripes'){
    a+=rect(251,139,38,119,dark)
    for(let i=0;i<5;i++)a+=line('M253 '+(157+i*23)+'l34 -14',yellow,9)

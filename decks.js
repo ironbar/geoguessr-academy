@@ -57,8 +57,8 @@ Traffic sign|Thailand|Cambodia,Vietnam,Malaysia|หยุด|The Thai command on
 const fieldData=rows(`
 Utility pole|Hungary|France,Japan,Canada|holes|Tall narrow openings extending almost to the ground are common in Hungary. Romania and Poland also use perforated concrete poles.
 Utility pole|Taiwan|Japan,France,Australia|stripes|Diagonal black and yellow bands often reach the ground in Taiwan. South Korea also uses warning bands, so check their height and nearby writing.
-Utility pole|France|Japan,Brazil,Hungary|tag|Look for a small rectangular blue identification tag on a wooden telecom pole. Combine it with French signs or road markings.
-Utility pole|Brazil|United Kingdom,New Zealand,Sweden|brace|A recessed concrete shaft with braced crossarms is common in Brazil. Compare the support geometry and check for Portuguese.
+Utility pole|France|Japan,Brazil,Hungary|tag|Look at the pointed black cap above the cable fittings. You can see these on French wooden telecom poles. The cap alone is weak evidence. Look for a blue ID tag lower down or French text nearby.
+Utility pole|Brazil|United Kingdom,New Zealand,Sweden|brace|Follow the pole between the two lamps up to the short T-shaped crossarm. The long dark groove in the concrete shaft is a useful Brazilian clue. Similar poles occur elsewhere, so check for Portuguese.
 Architecture|Japan|Vietnam,Thailand,India|A Shinto gate with two upright pillars and a projecting upper crossbeam|A torii identifies a Shinto setting. Japan is a strong prior, although gates also occur abroad.
 Architecture|Portugal|Sweden,Belgium,Greece|A rolling black-and-white mosaic underfoot, made from tiny limestone blocks|Calçada portuguesa is characteristic of Portuguese pavements. You can also see it in former Portuguese territories.
 Architecture|Netherlands|Spain,Italy,Greece|A row of narrow brick canal houses with tall ornamental gables and hoisting beams|Canal-side plots and projecting hooks for lifting furniture are characteristic of Amsterdam. Belgium has related architecture.

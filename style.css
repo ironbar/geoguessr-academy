@@ -22,3 +22,15 @@ progress{accent-color:#247759;width:100%;height:12px}#bar{overflow:hidden}#play 
 .polegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .polegrid article{min-width:0}.polegrid svg{width:100%;border-radius:10px}.polegrid p{font-size:14px;line-height:1.45}
 .shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.shortcuts a{font-size:14px;padding:9px 13px;background:#fffefa;border:1px solid #ccd7ce;border-radius:12px}
+button.polephoto{display:block;position:relative;overflow:hidden;width:100%;padding:0;border:0;border-radius:16px;margin:10px auto;background:#173b33;cursor:zoom-in}
+.polephoto img{display:block;width:100%;height:min(36vh,330px);object-fit:contain}
+.polephoto span{position:absolute;bottom:8px;right:8px;background:#102d27ed;color:white;border-radius:20px;padding:6px 12px;font-size:13px}
+.polephoto[aria-pressed=true]{cursor:zoom-out}
+.polephoto[aria-pressed=true] img{transform:scale(2.2);object-fit:cover}
+.polephoto[aria-pressed=true] span:first-of-type,.polephoto[aria-pressed=false] span:last-child{display:none}
+.polegrid img{height:auto;aspect-ratio:4/3}
+.polecredit{display:block;overflow-wrap:anywhere;font-size:12px;margin-top:8px}
+.polecredit a{color:inherit;text-decoration:underline}
+.poletip{display:flex;align-items:center;gap:12px;margin-top:10px}
+.poletip svg{width:44%;max-width:185px;border-radius:10px}
+@media(max-width:540px){.polegrid{grid-template-columns:1fr}}

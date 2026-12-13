@@ -17,7 +17,7 @@ Play a short round, read the explanation after every choice, then retry any miss
 | [Street View coverage](https://ironbar.github.io/geoguessr-academy/#coverage) | Distinguish substantial road networks from individual panoramas in 18 places. |
 | [Streets and landscapes](https://ironbar.github.io/geoguessr-academy/#field) | Identify architecture, vegetation and terrain from written observations. |
 | [Country duels](https://ironbar.github.io/geoguessr-academy/#duels) | Pick between two countries in seven pairs. Each reveal captions a photo and explains the clue. |
-| [Utility poles](https://ironbar.github.io/geoguessr-academy/#poles) | Compare six illustrated pole designs, including warning stripes, perforated shafts and Stobie poles. |
+| [Utility poles](https://ironbar.github.io/geoguessr-academy/#poles) | Compare six real pole photographs with tap-to-zoom and illustrated feedback, including warning stripes, perforated shafts and Stobie poles. |
 | [Flag pairs](https://ironbar.github.io/geoguessr-academy/#flags) | Compare stripe colours and order in 12 schematic flags. |
 | [Calling codes](https://ironbar.github.io/geoguessr-academy/#phone) | Match 36 international phone prefixes to countries. |
 | [Country outlines](https://ironbar.github.io/geoguessr-academy/#outlines) | Recognize 16 silhouettes derived from the map data. |
@@ -70,3 +70,14 @@ The first edition of every milestone is available. The content sets are curated 
 GitHub Pages serves `index.html` from the root of `main`. No build step is needed. Keep asset paths relative to the project directory.
 
 Independent training project. Unaffiliated with GeoGuessr.
+
+## Utility pole photo credits
+
+Wikimedia Commons thumbnails, stored unchanged.
+
+- [poles/0.jpg](https://commons.wikimedia.org/wiki/File:Nagyk%C5%91r%C3%B6s.Kassai_utca._-_panoramio.jpg) · Hungary · Nagykőrös.Kassai utca. - panoramio.jpg · Bocskai László · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0)
+- [poles/1.jpg](https://commons.wikimedia.org/wiki/File:%E6%B4%B2%E7%BE%8E%E8%A1%97.jpg) · Taiwan · 洲美街.jpg · Kiyoteru Awaji · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [poles/2.jpg](https://commons.wikimedia.org/wiki/File:Servian_-_T%C3%A9l%C3%A9phonie_02.jpg) · France · Servian - Téléphonie 02.jpg · Tylwyth Eldar · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [poles/3.jpg](https://commons.wikimedia.org/wiki/File:Arapoticidade.jpg) · Brazil · Arapoticidade.jpg · Salomons · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- [poles/4.jpg](https://commons.wikimedia.org/wiki/File:Stobie_pole_1938.jpg) · Australia · Stobie pole 1938.jpg · Doug butler · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
+- [poles/5.jpg](https://commons.wikimedia.org/wiki/File:%E4%BD%90%E5%A4%9A%E5%B2%AC_(24004018100).jpg) · Japan · 佐多岬 (24004018100).jpg · k n · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)

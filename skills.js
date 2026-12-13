@@ -1,6 +1,6 @@
 // IDs 9–11 belong to mixed sessions. Keep old IDs stable for saved progress.
 topics.push(
- ['poles','Utility poles','Read reflector bands, metal rails, openings and crossarms.'],
+ ['poles','Utility poles','Read reflector bands, metal rails, openings and concrete shafts.'],
  ['flags','Flag pairs','Separate look-alike flags by stripe order and colour.'],
  ['phone','Calling codes','Recognize international prefixes on advertisements.'],
  ['outlines','Country outlines','Identify countries by coastlines and borders.'],
@@ -13,14 +13,77 @@ const poleRows=fieldData.filter(r=>r[0]==='Utility pole').concat([
  ['Utility pole','Australia','France,Hungary,Japan','stobie','South Australia is known for Stobie poles. Look for two steel beams bolted around a concrete core, wider at the base. This is a regional clue, not typical of all Australia.'],
  ['Utility pole','Japan','Taiwan,Brazil,France','vertical','Straight vertical yellow and black warning bars on a sleeve suggest Japan. Compare the diagonal bands often reaching the ground in Taiwan. Confirm with left-hand traffic or kana.']
 ])
-const poleNames={stobie:'Steel rails',vertical:'Vertical sleeve',tag:'Blue ID tag',brace:'Crossarm braces',holes:'Open concrete',stripes:'Diagonal bands'}
+const poleNames={stobie:'Steel rails',vertical:'Vertical sleeve',tag:'Pointed cap',brace:'Concrete shaft',holes:'Open concrete',stripes:'Diagonal bands'}
+const polePhotos={
+ "Hungary": [
+  0,
+  "88% 65%",
+  "Nagykőrös.Kassai utca. - panoramio.jpg",
+  "https://commons.wikimedia.org/wiki/File:Nagyk%C5%91r%C3%B6s.Kassai_utca._-_panoramio.jpg",
+  "Bocskai László",
+  "CC BY 3.0",
+  "https://creativecommons.org/licenses/by/3.0"
+ ],
+ "Taiwan": [
+  1,
+  "23% 78%",
+  "洲美街.jpg",
+  "https://commons.wikimedia.org/wiki/File:%E6%B4%B2%E7%BE%8E%E8%A1%97.jpg",
+  "Kiyoteru Awaji",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ "France": [
+  2,
+  "46% 16%",
+  "Servian - Téléphonie 02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Servian_-_T%C3%A9l%C3%A9phonie_02.jpg",
+  "Tylwyth Eldar",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ "Brazil": [
+  3,
+  "41% 6%",
+  "Arapoticidade.jpg",
+  "https://commons.wikimedia.org/wiki/File:Arapoticidade.jpg",
+  "Salomons",
+  "CC BY-SA 3.0",
+  "https://creativecommons.org/licenses/by-sa/3.0/"
+ ],
+ "Australia": [
+  4,
+  "50% 50%",
+  "Stobie pole 1938.jpg",
+  "https://commons.wikimedia.org/wiki/File:Stobie_pole_1938.jpg",
+  "Doug butler",
+  "CC BY-SA 4.0",
+  "https://creativecommons.org/licenses/by-sa/4.0"
+ ],
+ "Japan": [
+  5,
+  "25% 65%",
+  "佐多岬 (24004018100).jpg",
+  "https://commons.wikimedia.org/wiki/File:%E4%BD%90%E5%A4%9A%E5%B2%AC_(24004018100).jpg",
+  "k n",
+  "CC BY-SA 2.0",
+  "https://creativecommons.org/licenses/by-sa/2.0"
+ ]
+}
+function poleCredit(country){
+ const [,,title,url,artist,license,terms]=polePhotos[country]
+ return '<small class="polecredit"><a target="_blank" rel="noopener" href="'+url+'">'+title+'</a> · '+artist+' · <a target="_blank" rel="noopener" href="'+terms+'">'+license+'</a></small>'
+}
 function poleBank(){
  return poleRows.map(row=>{
   const q=visualCard(12,row)
   // Preserve review history for the original four cards.
   q.key='7-Utility pole'+q.r.s
   q.feature=poleNames[row[3]]
-  q.prompt='Where would this pole be most typical?'
+  const [id,focus]=polePhotos[q.r.s]
+  q.diagram=q.art
+  q.art='<button class="polephoto" aria-pressed="false" onclick="this.setAttribute(&quot;aria-pressed&quot;,this.getAttribute(&quot;aria-pressed&quot;)!==&quot;true&quot;)"><img src="poles/'+id+'.jpg" alt="Utility pole" style="object-position:'+focus+';transform-origin:'+focus+'"><span>Zoom in</span><span>Full photo</span></button>'
+  q.prompt='Where was this pole photographed?' 
   return q
  })
 }

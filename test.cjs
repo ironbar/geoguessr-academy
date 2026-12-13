@@ -6,6 +6,11 @@ global.document={createElement:element,querySelector:s=>global[s.slice(1)]|| (el
 global.location={hash:''};global.scrollTo=()=>{}
 eval(['lessons.js','atlas.js','artwork.js','decks.js','photos.js','skills.js','practice.js','academy.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n;\n')+`
 let tests=0
+for(const q of poleBank()){
+ assert(q.art.includes('<img')&&!q.art.includes('<svg'))
+ assert(q.diagram.includes('<svg')&&poleCredit(q.r.s).includes('commons.wikimedia.org'))
+ assert.equal(fs.readFileSync(q.art.split('src="')[1].split('"')[0]).readUInt16BE(),0xffd8)
+}
 function exercise(q){
  for(const ok of [true,false]){
   start([q])
@@ -23,6 +28,7 @@ function exercise(q){
   const b=buttons.find(b=>answers.includes(b.value)===ok)
   b.onclick();b.onclick()
   assert.deepEqual(results,[ok])
+  if(q.diagram)assert(feedback.innerHTML.includes(q.diagram)&&feedback.innerHTML.includes(poleCredit(q.r.s)))
   assert(!feedback.hidden&&!next.hidden&&feedback.innerHTML.includes(q.r.t)&&q.r.t.length>20)
   next.onclick()
   if(!ok&&game!==11){options.children[0].onclick();assert(!locked)}

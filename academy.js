@@ -99,7 +99,7 @@ function menu(i){
 }
 function moreGuide(i){
  const bank=practiceBank(i)
- if(i===12)return '<p>Compare the shaft first, then the markings near the ground. These are simplified drawings of typical examples. Look for supporting clues before choosing a country.</p><div class="polegrid">'+bank.map(q=>'<article><b>'+q.r.s+'</b>'+q.art+'<strong>'+q.feature+'</strong><p>'+q.r.t+'</p></article>').join('')+'</div>'
+ if(i===12)return '<p>Compare the shaft first, then the markings near the ground. Tap a photo to magnify the clue. Look for supporting clues before choosing a country.</p><div class="polegrid">'+bank.map(q=>'<article><b>'+q.r.s+'</b>'+q.art+'<strong>'+q.feature+'</strong><p>'+q.r.t+'</p>'+poleCredit(q.r.s)+'</article>').join('')+'</div>'
  if(i===3)return '<p>Read the final part of the address. Country codes can be used outside their home region.</p>'+domainGroups.map((g,j)=>'<h3>'+['Europe','Asia','Americas','Africa & Oceania'][j]+'</h3><div class="pairs">'+g.map(([code,c])=>'<div class="pair"><b>.'+code+'</b> · '+c+'</div>').join('')+'</div>').join('')
  if(i===5)return '<p>Each dot sits in a country. Use coastlines and borders to orient yourself. In city mode, the correct marker is the city’s location.</p>'+mapGroups.map(group=>'<article>'+mapArt({points:group},group.map(p=>({v:label(p[0])})))+group.map((p,j)=>'<p><b>'+ 'ABCD'[j]+' · '+p[1]+', '+label(p[0])+'</b><br>'+p[5]+'. Borders '+label(p[4])+'.</p>').join('')+'</article>').join('')
  if(i===6)return '<p>Substantial official road coverage, December 2026. Availability varies by road. <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Check the current guide</a>.</p>'+coverageRows.map(([c,a,t])=>'<article><b>'+c+' · '+a+'</b><p>'+t+'</p></article>').join('')
@@ -122,7 +122,7 @@ function route(){
   help.hidden=game===11
   start()
  }else if(where==='resources'){
-  hub.innerHTML='<a href="#home">← Academy</a><h1>Additional resources</h1><p>External guides and references</p>'+resources.concat([['IANA','https://www.iana.org/domains/root/db','Domain registry','Check country codes in the root zone database.']]).map(([name,url,kind,desc])=>'<a class="deck" href="'+url+'" target="_blank" rel="noopener noreferrer"><div class="kicker">'+kind+'</div><strong>'+name+' ↗</strong><small>'+desc+'</small></a>').join('')+'<h2>Photo credits</h2><p>Unmodified photographs from Wikimedia Commons. Source and license links appear below each photo after answering.</p>'+photos.map((_,i)=>photoCredit(i)).join('')
+  hub.innerHTML='<a href="#home">← Academy</a><h1>Additional resources</h1><p>External guides and references</p>'+resources.concat([['IANA','https://www.iana.org/domains/root/db','Domain registry','Check country codes in the root zone database.']]).map(([name,url,kind,desc])=>'<a class="deck" href="'+url+'" target="_blank" rel="noopener noreferrer"><div class="kicker">'+kind+'</div><strong>'+name+' ↗</strong><small>'+desc+'</small></a>').join('')+'<h2>Photo credits</h2><p>Unmodified photographs from Wikimedia Commons. Source and license links appear below each photo after answering.</p>'+photos.map((_,i)=>photoCredit(i)).join('')+'<h2>Utility poles</h2>'+Object.keys(polePhotos).map(poleCredit).join('')
  }else hub.innerHTML=where==='progress'?progress():game>=0?menu(game):home()
  scrollTo(0,0)
 }
@@ -293,7 +293,7 @@ function guess(b,tip){
  if(photo!=null)traffic.querySelector('.photo b').hidden=false
  const answer=(current.skill??game)===0?r.s+' · '+r.c.join(', '):r.s
  feedback.className=ok?'good':'bad'
- feedback.innerHTML='<b>'+(ok?'Correct!':'Look again')+' · '+marker+answer+'</b><p>'+r.t+'</p>'+(!ok&&tip?'<small><b>Your choice · '+b.value+'</b> '+tip+'</small>':'')+(photo!=null?photoCredit(photo):'')
+ feedback.innerHTML='<b>'+(ok?'Correct!':'Look again')+' · '+marker+answer+'</b><p>'+r.t+'</p>'+(!ok&&tip?'<small><b>Your choice · '+b.value+'</b> '+tip+'</small>':'')+(photo!=null?photoCredit(photo):'')+(current.diagram?'<div class="poletip">'+current.diagram+'<strong>'+current.feature+'</strong></div>'+poleCredit(r.s):'')
  feedback.hidden=next.hidden=false;note.textContent=''
  next.textContent=index+1===rounds.length||(deadline&&now()>=deadline)?'See results →':'Next question →'
  next.onclick=()=>{
