@@ -4,13 +4,26 @@ Short practice games for recognizing geographic clues. Start with one skill, lea
 
 ## [Open the Academy](https://ironbar.github.io/geoguessr-academy/)
 
-Play a ten-question round, read the explanation after every choice, then retry any misses. Tap an option or use A–D and Enter. The guides are available before and during practice.
+Play a short round, read the explanation after every choice, then retry any misses. Tap an option or use A–D and Enter. The guides are available before and during practice.
 
 | Game | What to practice |
 | --- | --- |
 | [Signspotter](https://ironbar.github.io/geoguessr-academy/#scripts) | Identify the top script or a plausible country. Starter covers 39 signs, Advanced covers 57 and Worldwide combines all 96 across 21 scripts. |
 | [Language detective](https://ironbar.github.io/geoguessr-academy/#languages) | Compare 60 examples in 20 languages. Use words and accents to distinguish related languages. |
 | [Driving side](https://ironbar.github.io/geoguessr-academy/#driving) | Recall a country's rule, pick a matching country and read traffic from car lights. Explore the interactive map in the guide. |
+| [Internet domains](https://ironbar.github.io/geoguessr-academy/#domains) | Learn 82 country codes and compare similar endings. |
+| [Road clues](https://ironbar.github.io/geoguessr-academy/#roads) | Inspect 24 illustrated plates, bollards, road markings and traffic signs. |
+| [Map skills](https://ironbar.github.io/geoguessr-academy/#geography) | Tap markers to locate countries, cities or a country sharing a border. |
+| [Street View coverage](https://ironbar.github.io/geoguessr-academy/#coverage) | Distinguish substantial road networks from individual panoramas in 18 places. |
+| [Streets and landscapes](https://ironbar.github.io/geoguessr-academy/#field) | Identify poles from illustrations and architecture, vegetation and terrain from written observations. |
+| [Country duels](https://ironbar.github.io/geoguessr-academy/#duels) | Pick between two countries in seven pairs. Each reveal captions a photo and explains the clue. |
+
+## Practice and retention
+
+- [Daily training](https://ironbar.github.io/geoguessr-academy/#daily/play) mixes skills for five minutes and lets you finish the current question.
+- [Review](https://ironbar.github.io/geoguessr-academy/#review/play) includes missed and scheduled items. A miss returns after two intervening questions when the round has room. Correct answers increase the interval from one day to a maximum of 60 days.
+- [Progress](https://ironbar.github.io/geoguessr-academy/#progress) reports accuracy, average time and frequent mix-ups. Results live in this browser only. Add `?preview=1` before the URL fragment for a temporary session.
+- [Unseen challenge](https://ironbar.github.io/geoguessr-academy/#exam) reserves 34 examples across languages, cities and domains. It tracks answers separately and retires each example after one attempt on this device.
 
 The scenery is illustrative. Country labels are examples and the decks extend beyond official Street View coverage. [Additional resources](https://ironbar.github.io/geoguessr-academy/#resources) includes external guides and practice sites.
 
@@ -18,13 +31,15 @@ The scenery is illustrative. Country labels are examples and the decks extend be
 
 The map uses [Natural Earth](https://www.naturalearthdata.com/) public-domain 1:110m admin 0 boundaries rounded to 0.2 degrees, with selected small locations added as dots. Some territories are omitted. Driving sides were checked against [World Standards](https://www.worldstandards.eu/cars/list-of-left-driving-countries/).
 
-For local play, clone the repository and open `index.html` alongside its three JavaScript files. Run `node test.cjs` to check answer selection, feedback, retries and map coverage using a lightweight DOM stub.
+The domain reference is [IANA](https://www.iana.org/domains/root/db). [Plonk It](https://www.plonkit.net/guide) provides country references for road clues and imagery. The coverage drill is a curated December 2026 snapshot, not a live coverage feed. Illustrations are schematic. The photo deck links to Wikimedia Commons with individual creator, source and license details in [Resources](https://ironbar.github.io/geoguessr-academy/#resources) and `photos.js`. Images require a connection and have text fallbacks.
+
+For local play, clone the repository and open `index.html` alongside its JavaScript and CSS files. Run `node test.cjs` to check answer selection, feedback, retries and map coverage using a lightweight DOM stub.
 
 ## Roadmap
 
-Shared practice, languages and driving side are live. Domain recognition is the remaining everyday clue module.
+The first edition of every milestone is available. The content sets are curated samples.
 
-| Milestone | What players will be able to do |
+| Milestone | Practice available |
 | --- | --- |
 | 0.1 · Shared practice ✓ | Choose a game from a mobile homepage. Keep Signspotter playable while extracting shared question generation, feedback and review. |
 | 0.2 · Everyday clues | Recognize languages from distinctive letters and common words, match internet domains to countries and identify driving sides. |

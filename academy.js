@@ -37,7 +37,6 @@ for(let j=0;j<2;j++)for(let x=0;x<740;x+=9){let y=306- Math.abs(x-360)*.21+j*49,
 land.innerHTML+='<path fill="#123e38" d="M0 260Q360 347 720 253V320H0"/>'
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let k=Math.floor(Math.random()*(i+1));[a[k],a[i]]=[a[i],a[k]]}return a},unique=a=>[...new Set(a)],scripts=unique(data.map(r=>r.s)),countries=unique(data.flatMap(r=>r.c))
 const simple=[0,1,2,3,4,5,8,9,11,16,17,21,22]
-function stats(){count.textContent='Round '+Math.min(index+1,rounds.length)+' / '+rounds.length;score.textContent='✓ '+results.filter(Boolean).length+' correct';bar.innerHTML=rounds.map((_,i)=>'<i style="background:'+(i<results.length?results[i]?'#319669':'#d6704e':index===i?'#ffb42c':'')+'"></i>').join('')}
 function fit(){if(scene.hidden)return;let size=Math.min(58,scene.clientWidth*.11);words.style.fontSize=size+'px';while(size>13&&(board.offsetWidth>scene.clientWidth*.88||board.offsetHeight>scene.clientHeight*.79))words.style.fontSize=--size+'px'}
 onresize=fit
 const games=[
@@ -58,12 +57,7 @@ const resources=[
  ['World Standards','https://www.worldstandards.eu/cars/list-of-left-driving-countries/','Driving reference','Look up traffic direction for countries and territories, including small islands.'],
  ['Natural Earth','https://www.naturalearthdata.com/','Map data','Explore the public-domain map data behind the driving guide.']
 ]
-function picture(i){
- const symbols=['서울','ação','']
- return '<svg viewBox="0 0 180 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="180" height="180" fill="'+['#94d6d3','#f4cd81','#b9d6a3'][i]+'"/><circle cx="117" cy="41" r="21" fill="#fff4cd"/><path d="M0 94L48 49 119 106 174 54 180 65V180H0" fill="#669789"/><path d="M0 104Q80 153 180 95V180H0" fill="#285b4c"/>'+
- (i===2?'<path d="M34 180L82 104H98L146 180" fill="#505c5f"/><path d="M90 180V106" stroke="white" stroke-width="3" stroke-dasharray="12 6"/><path d="M90 24L128 62 90 100 52 62Z" fill="#ffc137" stroke="#163e36" stroke-width="4"/><path d="M79 80V47l-8 9m8-9 8 9M101 44V77l-8-9m8 9 8-9" fill="none" stroke="#163e36" stroke-width="5"/>':
- '<path stroke="#d6dbd3" stroke-width="7" d="M90 91V180"/><rect x="49" y="58" width="82" height="58" rx="6" fill="'+(i?'#315b91':'#065649')+'" stroke="white" stroke-width="3"/><text x="90" y="96" font-size="26" fill="white" text-anchor="middle" font-weight="bold">'+symbols[i]+'</text>')+'</svg>'
-}
+games.push(...topics)
 function road(keep){
  const away=keep==='Left'?200:400
  const car=(x,rear)=>'<g transform="translate('+x+' 171)"><rect x="-47" y="-4" width="94" height="30" rx="8" fill="#172d35"/><path d="M-55 14V-22L-44-28 -32-54H32L44-28 55-22V14Z" fill="'+(rear?'#f2b53c':'#719eaf')+'" stroke="#19343a" stroke-width="3"/><path d="M-36-29L-27-48H27L36-29Z" fill="#29424b"/><rect x="-16" y="-4" width="32" height="11" fill="#edeada"/><path stroke="'+(rear?'#d7291f':'#fffde0')+'" stroke-width="12" d="M-50-12h24M26-12h24"/>'+(rear?'':'<path d="M-25-11H25" stroke="#223339" stroke-width="7"/>')+'</g>'
@@ -71,34 +65,69 @@ function road(keep){
 }
 let game=0,deck=0,rounds=[],index,results,current,answers,locked=true
 const back=document.querySelector("#back"),hub=document.querySelector('#hub'),play=document.querySelector('#play')
+function home(){
+ const dueCount=Object.values(saved.cards).filter(p=>p.due<=now()).length
+ const remaining=examBank().length
+ const tile=i=>{
+  const [id,title,desc]=games[i]
+  const symbol=['가','ã','⇅','.ch','↱','◎','◉','⌂','⇄'][i]
+  return '<section class="subject"><a class="title" href="#'+id+'"><span class="badge tone'+i%4+'">'+symbol+'</span><b>'+title+'</b></a><p>'+desc+'</p><div class="actions"><a class="cta" href="#'+id+([0,4,5,7].includes(i)?'':'/play')+'">'+(i===0?'Choose deck':[4,5,7].includes(i)?'Choose topic':'Practice')+' →</a><button class="secondary" onclick="openGuide('+i+')">'+(i===2?'Map & guide':'Guide')+'</button></div></section>'
+ }
+ return '<div class="dailyhero"><div class="kicker">5 minutes · Mixed practice</div><h1>Daily training</h1><p>Practice all nine skills, with extra attention to clues you missed.</p><a class="cta" href="#daily/play">Start daily session →</a><small>'+(saved.daily[today()]||0)+' questions today</small></div>'+
+ '<div class="tools"><a href="#progress">My progress ↗</a><a href="#review/play">Review · '+dueCount+'</a></div>'+
+ '<h2>Words & signs</h2><div class="subjects">'+[0,1,3].map(tile).join('')+'</div>'+
+ '<h2>On the road</h2><div class="subjects">'+[2,4,7].map(tile).join('')+'</div>'+
+ '<h2>Places & maps</h2><div class="subjects">'+[5,6,8].map(tile).join('')+'</div>'+
+ '<a class="deck" href="#exam"><strong>Unseen challenge →</strong><small>'+remaining+' fresh examples left. Try new signs, domains and cities without the guide.</small></a>'+
+ '<a class="deck" href="#resources">Additional resources ↗<small>Country guides, imagery credits and more practice.</small></a>'
+}
+function menu(i){
+ const [id,title,desc]=games[i]
+ const session=i>=9
+ const groups=[4,5,7].includes(i)?unique(practiceBank(i).map(x=>x.group)):[]
+ const notes=['','Identify the language on 60 signs across 20 languages.','Read traffic direction and match countries to driving rules.','A web suffix identifies a registry. Confirm your location with other clues.','These are simplified examples. Look for combinations of markings, colours and shapes.','Choose a letter on the map. The circles mark locations inside candidate countries. North is up.','December 2026 practice set. Ordinary official road imagery only. Coverage changes over time.','Combine pole illustrations and written field observations. Landscapes often cross borders.','Compare two options. Photos load from Wikimedia Commons. If a photo is unavailable, you get a written clue.','The clock allows five minutes, plus time to finish your last question.','Missed and scheduled clues from all topics.','These examples are kept out of ordinary practice and guides. A question retires from this assessment once answered. Results are tracked separately on this device.']
+ return '<a href="#home">← Academy</a><h1>'+title+'</h1><p>'+desc+' '+notes[i]+'</p>'+
+ (session?'':'<button class="secondary" onclick="openGuide('+i+')">'+(i===2?'Explore the driving map':'Open guide')+'</button>')+
+ '<h2>'+(i===0?'Choose a deck':groups.length?'Choose a topic':'Practice')+'</h2>'+
+ (i===0?decks.map(([name,size,detail],j)=>'<a class="deck" href="#scripts/play/'+j+'"><strong>'+name+' →</strong><small>'+size+'</small><small>'+detail+'</small></a>').join(''):
+ '<a class="deck" href="#'+id+'/play"><strong>'+(groups.length?'Mix topics':i===9?'Start session':i===10?'Start review':i===11?'Start assessment':'Start practice')+' →</strong></a>'+
+ groups.map((g,j)=>'<a class="deck" href="#'+id+'/play/'+(j+1)+'">'+g+' →</a>').join(''))+
+ '<small>Read the explanation after each choice. Retry your misses at the end.</small>'
+}
+function moreGuide(i){
+ const bank=practiceBank(i)
+ if(i===3)return '<p>Read the final part of the address. Country codes can be used outside their home region.</p>'+domainGroups.map((g,j)=>'<h3>'+['Europe','Asia','Americas','Africa & Oceania'][j]+'</h3><div class="pairs">'+g.map(([code,c])=>'<div class="pair"><b>.'+code+'</b> · '+c+'</div>').join('')+'</div>').join('')
+ if(i===5)return '<p>Each dot sits in a country. Use coastlines and borders to orient yourself. In city mode, the correct marker is the city’s location.</p>'+mapGroups.map(group=>'<article>'+mapArt({points:group},group.map(p=>({v:label(p[0])})))+group.map((p,j)=>'<p><b>'+ 'ABCD'[j]+' · '+p[1]+', '+label(p[0])+'</b><br>'+p[5]+'. Borders '+label(p[4])+'.</p>').join('')+'</article>').join('')
+ if(i===6)return '<p>Substantial official road coverage, December 2026. Availability varies by road. <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Check the current guide</a>.</p>'+coverageRows.map(([c,a,t])=>'<article><b>'+c+' · '+a+'</b><p>'+t+'</p></article>').join('')
+ return '<p>These examples narrow the possibilities. Check other clues before committing to a country.</p>'+bank.map(q=>'<article><b>'+q.sign+' · '+q.r.s+'</b><div class="example">'+q.art+'</div><p>'+q.r.t+'</p>'+(i===8?photoCredit(q.photo):'')+'</article>').join('')
+}
 function route(){
- guide.close()
- const [where,arg]=location.hash.slice(1).split('/')
+ guide.close();stopClock()
+ const [where,arg,variant]=location.hash.slice(1).split('/')
  game=games.findIndex(g=>g[0]===where)
  const playing=game>=0&&arg==='play'
  hub.hidden=playing;play.hidden=!playing;locked=true
  if(playing){
-  deck=game===0?Number(location.hash.split('/')[2])||0:0
+  deck=game===0?Number(variant)||0:0
   if(!decks[deck])deck=0
-  back.href='#'+where;back.textContent='← '+games[game][1]
-  mode.textContent=game===0?decks[deck][0]:game===1?'Languages':'Driving side'
+  focusGroup=[4,5,7].includes(game)?unique(practiceBank(game).map(q=>q.group))[Number(variant)-1]||'':''
+  back.href='#'+(game>=9?'home':where)
+  back.textContent='← '+(game>=9?'Academy':games[game][1])
+  mode.textContent=game===0?decks[deck][0]:focusGroup||games[game][1]
+  help.hidden=game===11
   start()
  }else if(where==='resources'){
-  hub.innerHTML='<a href="#home">← Academy</a><h1>Additional resources</h1><p>Explore a country, check a clue or practice with real locations. These links open external sites.</p>'+resources.map(([name,url,kind,desc])=>'<a class="deck" href="'+url+'" target="_blank" rel="noopener noreferrer"><div class="kicker">'+kind+'</div><strong>'+name+' ↗</strong><small>'+desc+'</small></a>').join('')
- }else if(game>=0){
-  const [id,title,desc]=games[game]
-  hub.innerHTML='<a href="#home">← Academy</a><h1>'+title+'</h1><p>'+desc+'</p><button class="secondary" onclick="openGuide('+game+')">'+(game===2?'Explore the driving map':'Open visual guide')+' →</button><h2>'+(game===0?'Choose a deck':'Practice')+'</h2>'+
-  (game===0?decks.map(([name,size,detail],i)=>'<a class="deck" href="#scripts/play/'+i+'"><strong>'+name+' →</strong><small>'+size+'</small><small>'+detail+'</small></a>').join(''):'<a class="deck" href="#'+id+'/play"><strong>Start 10 questions →</strong><small>'+(game===1?'60 signs across 20 languages. Choose the language printed on the sign.':'Match countries to rules, rules to countries and car lights to traffic direction.')+'</small></a>')+
-  '<small>Get a clue after every answer and retry your misses at the end.</small>'
- }else{
-  hub.innerHTML='<div class="intro"><div class="kicker">Three practice games</div><h1>Which clue will you spot?</h1><p>Practice one skill at a time. Each round has 10 questions and explains every answer.</p></div>'+
-  games.map(([id,title,desc],i)=>'<section class="tile">'+picture(i)+'<div class="copy"><h2>'+title+'</h2><p>'+desc+'</p><div class="actions"><a class="cta" href="#'+id+(i?'/play':'')+'">'+(i?'Practice':'Choose deck')+' →</a><button class="secondary" onclick="openGuide('+i+')">'+(i===2?'Map & guide':'Guide')+'</button></div></div></section>').join('')+
-  '<a class="deck" href="#resources">Additional resources ↗<small>Country guides, annotated maps and more practice.</small></a>'
- }
+  hub.innerHTML='<a href="#home">← Academy</a><h1>Additional resources</h1><p>External guides and references</p>'+resources.concat([['IANA','https://www.iana.org/domains/root/db','Domain registry','Check country codes in the root zone database.']]).map(([name,url,kind,desc])=>'<a class="deck" href="'+url+'" target="_blank" rel="noopener noreferrer"><div class="kicker">'+kind+'</div><strong>'+name+' ↗</strong><small>'+desc+'</small></a>').join('')+'<h2>Photo credits</h2><p>Unmodified photographs from Wikimedia Commons. Source and license links appear below each photo after answering.</p>'+photos.map((_,i)=>photoCredit(i)).join('')
+ }else hub.innerHTML=where==='progress'?progress():game>=0?menu(game):home()
  scrollTo(0,0)
 }
 function openGuide(g){
- guideTitle.textContent=games[g][3]
+ guideTitle.textContent=games[g][3]||games[g][1]
+ if(g>=3){
+  pages.innerHTML=moreGuide(g)
+  if(g===8)pages.querySelectorAll('article').forEach(watchPhoto)
+  guide.showModal();guide.scrollTop=0;return
+ }
  if(g===2){
   pages.innerHTML='<p>On a two-way road, find the car moving away from you. Red tail lights show its rear. The other car faces you.</p>'+road('Left')+'<small>Left-hand traffic. The yellow car is moving away on the left.</small><h3>Driving around the world</h3>'+atlas()+'<h3>Regional patterns</h3>'+patterns.map(t=>'<article>'+t+'</article>').join('')
   connectAtlas()
@@ -112,23 +141,40 @@ function openGuide(g){
  }
  guide.showModal();guide.scrollTop=0
 }
-help.onclick=()=>openGuide(game)
+help.onclick=()=>openGuide(current?.skill??game)
 function start(misses){
- const pool=data.filter(r=>!deck||simple.includes(r.i)===(deck===1))
- rounds=misses||(game===2?driveSet():game===1?shuffle(languages).slice(0,10).map(languageRound):shuffle(pool).slice(0,10).map(r=>({r,sign:shuffle(r.w)[0],geo:Math.random()<.5||r.s==='Latin'})))
- index=0;results=[];show()
+ stopClock();reviewing=!!misses;ended=false
+ rounds=misses||build()
+ index=0;results=[]
+ if(!rounds.length){
+  play.hidden=true;hub.hidden=false
+  hub.innerHTML='<a href="#home">← Academy</a><h1>'+(game===11?'Challenge complete':'All caught up')+'</h1><p>'+(game===11?'You have answered every reserved example on this device.':'You have no missed or scheduled clues due now. New mistakes will appear here.')+'</p><a class="cta" href="#progress">See progress →</a>'
+  return
+ }
+ if(game===9&&!misses)runClock()
+ show()
+}
+function stats(){
+ const daily=game===9&&!reviewing
+ count.textContent=daily?'Question '+(index+1):'Round '+Math.min(index+1,rounds.length)+' / '+rounds.length
+ score.textContent='✓ '+results.filter(Boolean).length+' correct'
+ bar.innerHTML=(daily?results:rounds).map((_,i)=>'<i style="background:'+(i<results.length?results[i]?'#319669':'#d6704e':index===i?'#ffb42c':'')+'"></i>').join('')
 }
 function show(){
  locked=false;feedback.hidden=next.hidden=true;stats()
- current=rounds[index]
- const {r,sign,geo,opts}=current
- traffic.hidden=!current.traffic;scene.hidden=!!current.traffic
- if(current.traffic)traffic.innerHTML=road(current.traffic)
+ current=rounds[index];started=now()
+ const {r,sign,geo,opts,traffic:flow,art,points}=current
+ const skill=current.skill??game
+ if(game===9||game===10)mode.textContent=games[skill][1]
+ help.hidden=game===11
+ traffic.hidden=!(art||flow||points);scene.hidden=!traffic.hidden
+ traffic.innerHTML=flow?road(flow):art||''
+ if(current.photo!=null)watchPhoto(traffic)
  words.innerHTML=sign.split('/').map(w=>'<div dir=auto>'+w+'</div>').join('');fit()
  options.innerHTML=''
  if(opts){
   question.textContent=current.prompt
-  note.textContent=game===1?'Choose the language. Countries are examples.':'Assume a normal two-way road.'
+  note.textContent=points?'Tap a marker or the matching letter.':skill===1?'Choose the language. Countries are examples.':skill===2?'Assume a normal two-way road.':current.repeat?'One more look at an earlier clue.':''
   answers=[r.s]
   draw(opts.map(([v,country,script,tip])=>({v,country,script,tip})))
   return
@@ -202,12 +248,18 @@ options.innerHTML=''
  draw(choices)
 }
 function draw(choices){
- shuffle(choices).forEach(({v,country,script,tip},i)=>{
+ const list=shuffle(choices)
+ if(current.points){
+  traffic.innerHTML=mapArt(current,list)
+  traffic.onclick=e=>{
+   const pin=e.target.closest('.pin')
+   if(pin&&!locked)options.children[Number(pin.dataset.index)].click()
+  }
+ }else traffic.onclick=null
+ list.forEach(({v,country,script,tip},i)=>{
   const b=document.createElement('button')
-  b.innerHTML='<span>'+'ABCD'[i]+'</span><div>'+country+(script?'<small>'+script+'</small>':'')+'</div>'
-  b.value=v
-  b.onclick=()=>guess(b,tip)
-  options.append(b)
+  b.innerHTML='<span>'+'ABCD'[i]+'</span><div>'+(current.points?'Marker '+ 'ABCD'[i]:country)+(script?'<small>'+script+'</small>':'')+'</div>'
+  b.value=v;b.onclick=()=>guess(b,tip);options.append(b)
  })
 }
 function guess(b,tip){
@@ -215,31 +267,47 @@ function guess(b,tip){
  locked=true
  const ok=answers.includes(b.value)
  results.push(ok);stats()
- for(const a of options.children){
+ record(current,ok,b.value)
+ const {r,points,photo}=current
+ let marker=''
+ Array.from(options.children).forEach((a,i)=>{
   a.disabled=true
   if(answers.includes(a.value))a.className='good'
   else if(a===b)a.className='bad'
- }
- const {r}=current
- const answer=game===0?r.s+' · '+r.c.join(', '):r.s
+  if(points){
+   a.innerHTML='<span>'+'ABCD'[i]+'</span><div>'+a.value+'</div>'
+   const pin=traffic.querySelector('[data-index="'+i+'"]')
+   if(pin)pin.classList.add(a.className||'other')
+   if(a.className==='good'){
+    marker='Marker '+'ABCD'[i]+' · '
+    traffic.querySelector('[data-land="'+a.value+'"]')?.setAttribute('fill','#62b28a')
+   }
+  }
+ })
+ if(photo!=null)traffic.querySelector('.photo b').hidden=false
+ const answer=(current.skill??game)===0?r.s+' · '+r.c.join(', '):r.s
  feedback.className=ok?'good':'bad'
- feedback.innerHTML='<b>'+(ok?'Correct!':'Look again')+' · '+answer+'</b><p>'+r.t+'</p>'+(!ok&&tip?'<small><b>Your choice · '+b.value+'</b> '+tip+'</small>':'')
+ feedback.innerHTML='<b>'+(ok?'Correct!':'Look again')+' · '+marker+answer+'</b><p>'+r.t+'</p>'+(!ok&&tip?'<small><b>Your choice · '+b.value+'</b> '+tip+'</small>':'')+(photo!=null?photoCredit(photo):'')
  feedback.hidden=next.hidden=false;note.textContent=''
- next.textContent=index+1===rounds.length?'See results →':'Next question →'
- next.onclick=()=>{if(++index<rounds.length)show();else finish();scrollTo(0,0)}
+ next.textContent=index+1===rounds.length||(deadline&&now()>=deadline)?'See results →':'Next question →'
+ next.onclick=()=>{
+  if((deadline&&now()>=deadline)||index+1>=rounds.length)finish()
+  else {index++;show()}
+  scrollTo(0,0)
+ }
  next.scrollIntoView({block:'nearest'})
 }
 function finish(){
- stats();scene.hidden=traffic.hidden=true;locked=true;options.innerHTML=''
- const missed=rounds.filter((_,i)=>!results[i])
- question.textContent=results.filter(Boolean).length+' / '+rounds.length+' correct'
+ stopClock();ended=true;stats();scene.hidden=traffic.hidden=help.hidden=true;locked=true;options.innerHTML=''
+ const missed=rounds.slice(0,results.length).filter((_,i)=>!results[i])
+ question.textContent=results.filter(Boolean).length+' / '+results.length+' correct'
  feedback.className='good'
- feedback.innerHTML=missed.length?'<b>Worth another look</b>'+missed.map(({r,sign})=>'<article><b>'+sign.split('/')[0]+' · '+r.s+'</b><small>'+r.c.join(', ')+'</small>'+r.t+'</article>').join(''):'Perfect round! Try another set.'
- if(missed.length){
+ feedback.innerHTML=missed.length?'<b>Worth another look</b>'+missed.map(({r,sign})=>'<article><b>'+sign.split('/')[0]+' · '+r.s+'</b><p>'+r.t+'</p></article>').join(''):'Perfect round! Try another set.'
+ if(missed.length&&game!==11){
   const b=document.createElement('button')
   b.textContent='Retry misses';b.onclick=()=>{start(shuffle(missed));scrollTo(0,0)};options.append(b)
  }
- next.textContent='New round →';next.onclick=()=>{start();scrollTo(0,0)}
+ next.textContent=game===11?'Next unseen set →':'New round →';next.onclick=()=>{start();scrollTo(0,0)}
 }
 onhashchange=route
 onkeydown=e=>{
