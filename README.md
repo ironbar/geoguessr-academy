@@ -2,21 +2,31 @@
 
 Short practice games for recognizing geographic clues. Start with one skill, learn the patterns that distinguish similar places, then test yourself on unfamiliar examples.
 
-## Play Signspotter
+## [Open the Academy](https://ironbar.github.io/geoguessr-academy/)
 
-[Open the game](https://ironbar.github.io/geoguessr-academy/) or download `index.html` and open it in a browser. The game runs entirely on the device, with no build or account required.
+Play a ten-question round, read the explanation after every choice, then retry any misses. Tap an option or use A–D and Enter. The guides are available before and during practice.
 
-Choose **Starter**, **Worldwide**, or **Harder clues**. Each round has ten illustrated signs. Identify the top line’s script or choose a plausible country. Tap an answer or press A–D, read the recognition tip, then press Enter to continue. At the end, retry any misses. The field guide groups examples by script.
+| Game | What to practice |
+| --- | --- |
+| [Signspotter](https://ironbar.github.io/geoguessr-academy/#scripts) | Identify the top script or a plausible country. Starter covers 39 signs, Advanced covers 57 and Worldwide combines all 96 across 21 scripts. |
+| [Language detective](https://ironbar.github.io/geoguessr-academy/#languages) | Compare 60 examples in 20 languages. Use words and accents to distinguish related languages. |
+| [Driving side](https://ironbar.github.io/geoguessr-academy/#driving) | Recall a country's rule, pick a matching country and read traffic from car lights. Explore the interactive map in the guide. |
 
-The current deck has 96 examples across 21 scripts. Country labels are examples, and the deck extends beyond official Street View coverage. The illustrated backgrounds carry no location clues.
+The scenery is illustrative. Country labels are examples and the decks extend beyond official Street View coverage. [Additional resources](https://ironbar.github.io/geoguessr-academy/#resources) includes external guides and practice sites.
+
+### Data and development
+
+The map uses [Natural Earth](https://www.naturalearthdata.com/) public-domain 1:110m admin 0 boundaries rounded to 0.2 degrees, with selected small locations added as dots. Some territories are omitted. Driving sides were checked against [World Standards](https://www.worldstandards.eu/cars/list-of-left-driving-countries/).
+
+For local play, clone the repository and open `index.html` alongside its three JavaScript files. Run `node test.cjs` to check answer selection, feedback, retries and map coverage using a lightweight DOM stub.
 
 ## Roadmap
 
-Only Signspotter is implemented. The milestones below describe proposed work.
+Shared practice, languages and driving side are live. Domain recognition is the remaining everyday clue module.
 
 | Milestone | What players will be able to do |
 | --- | --- |
-| 0.1 · Shared practice | Choose a game from a mobile homepage. Keep Signspotter playable while extracting shared question generation, feedback and review. |
+| 0.1 · Shared practice ✓ | Choose a game from a mobile homepage. Keep Signspotter playable while extracting shared question generation, feedback and review. |
 | 0.2 · Everyday clues | Recognize languages from distinctive letters and common words, match internet domains to countries and identify driving sides. |
 | 0.3 · Roads | Compare license plates, roadside bollards and road markings using original illustrations. |
 | 0.4 · Adaptive review | Revisit mistakes after intervening questions and across days. Track accuracy, response time and frequently confused countries locally. |
