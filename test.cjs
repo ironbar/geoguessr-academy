@@ -4,11 +4,17 @@ for(const [,id] of fs.readFileSync('index.html','utf8').matchAll(/ id=(\w+)/g))g
 const elems={}
 global.document={createElement:element,querySelector:s=>global[s.slice(1)]|| (elems[s]??=element())}
 global.location={hash:''};global.scrollTo=()=>{}
-eval(['lessons.js','atlas.js','artwork.js','decks.js','photos.js','practice.js','academy.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n;\n')+`
+eval(['lessons.js','atlas.js','artwork.js','decks.js','photos.js','skills.js','practice.js','academy.js'].map(f=>fs.readFileSync(f,'utf8')).join('\n;\n')+`
 let tests=0
 function exercise(q){
  for(const ok of [true,false]){
   start([q])
+  if(q.clues){
+   assert(options.hidden)
+   const reveal=traffic.children[0]
+   reveal.onclick();assert(options.hidden)
+   reveal.onclick();assert(!options.hidden)
+  }
   const buttons=options.children
   assert.equal(buttons.length,q.opts?.length||4)
   assert.equal(buttons.filter(b=>answers.includes(b.value)).length,1)
@@ -36,7 +42,7 @@ for(const c of unique(regions.flat())){
  assert([...boundaries,...islands].some(([name])=>name===c),c)
  for(let k=0;k<3;k++)exercise(drivingRound(c,k))
 }
-for(game=3;game<=8;game++){
+for(game of practiceIds.filter(i=>i>=3)){
  const bank=practiceBank(game)
  assert.equal(new Set(bank.map(q=>q.key)).size,bank.length)
  for(const q of bank){
@@ -57,6 +63,7 @@ for(const hash of ['#progress','#domains/play','#roads/play/2','#geography/play/
  if(!play.hidden){
   const initial=current
   const n=rounds.length
+  if(initial.clues){const reveal=traffic.children[0];reveal.onclick();reveal.onclick()}
   options.children.find(b=>!answers.includes(b.value)).onclick()
   assert.equal(rounds.length,n+1)
   assert.equal(rounds[3].key,initial.key)
@@ -65,6 +72,7 @@ for(const hash of ['#progress','#domains/play','#roads/play/2','#geography/play/
  }
 }
 location.hash='#review/play';route();assert(rounds.every(due))
+if(current.clues){const reveal=traffic.children[0];reveal.onclick();reveal.onclick()}
 options.children.find(b=>answers.includes(b.value)).onclick()
 assert(!due(current))
 console.log(tests,'answer checks passed')

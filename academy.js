@@ -70,32 +70,36 @@ function home(){
  const remaining=examBank().length
  const tile=i=>{
   const [id,title,desc]=games[i]
-  const symbol=['가','ã','⇅','.ch','↱','◎','◉','⌂','⇄'][i]
+  const symbol=['가','ã','⇅','.ch','↱','◎','◉','⌂','⇄','','','','╥','⚑','+34','◒','☀','⌖','1·3'][i]
   return '<section class="subject"><a class="title" href="#'+id+'"><span class="badge tone'+i%4+'">'+symbol+'</span><b>'+title+'</b></a><p>'+desc+'</p><div class="actions"><a class="cta" href="#'+id+([0,4,5,7].includes(i)?'':'/play')+'">'+(i===0?'Choose deck':[4,5,7].includes(i)?'Choose topic':'Practice')+' →</a><button class="secondary" onclick="openGuide('+i+')">'+(i===2?'Map & guide':'Guide')+'</button></div></section>'
  }
- return '<div class="dailyhero"><div class="kicker">5 minutes · Mixed practice</div><h1>Daily training</h1><p>Practice all nine skills, with extra attention to clues you missed.</p><a class="cta" href="#daily/play">Start daily session →</a><small>'+(saved.daily[today()]||0)+' questions today</small></div>'+
+ return '<div class="dailyhero"><div class="kicker">5 minutes · Mixed practice</div><h1>Daily training</h1><p>Mix all 16 skills, with extra attention to clues you missed.</p><a class="cta" href="#daily/play">Start daily session →</a><small>'+(saved.daily[today()]||0)+' questions today</small></div>'+
  '<div class="tools"><a href="#progress">My progress ↗</a><a href="#review/play">Review · '+dueCount+'</a></div>'+
+ '<nav class="shortcuts"><a href="#poles">Utility poles</a><a href="#combine">Clue combiner</a><a href="#regions">Regions</a><a href="#flags">Flags</a></nav>'+
+ '<h2>On the road</h2><div class="subjects">'+[12,4,2].map(tile).join('')+'</div>'+
  '<h2>Words & signs</h2><div class="subjects">'+[0,1,3].map(tile).join('')+'</div>'+
- '<h2>On the road</h2><div class="subjects">'+[2,4,7].map(tile).join('')+'</div>'+
- '<h2>Places & maps</h2><div class="subjects">'+[5,6,8].map(tile).join('')+'</div>'+
+ '<h2>Local identifiers</h2><div class="subjects">'+[13,14,18].map(tile).join('')+'</div>'+
+ '<h2>Landscape & direction</h2><div class="subjects">'+[7,16,17].map(tile).join('')+'</div>'+
+ '<h2>Places & maps</h2><div class="subjects">'+[5,15,6,8].map(tile).join('')+'</div>'+
  '<a class="deck" href="#exam"><strong>Unseen challenge →</strong><small>'+remaining+' fresh examples left. Try new signs, domains and cities without the guide.</small></a>'+
  '<a class="deck" href="#resources">Additional resources ↗<small>Country guides, imagery credits and more practice.</small></a>'
 }
 function menu(i){
  const [id,title,desc]=games[i]
- const session=i>=9
+ const session=(i>=9&&i<=11)
  const groups=[4,5,7].includes(i)?unique(practiceBank(i).map(x=>x.group)):[]
- const notes=['','Identify the language on 60 signs across 20 languages.','Read traffic direction and match countries to driving rules.','A web suffix identifies a registry. Confirm your location with other clues.','These are simplified examples. Look for combinations of markings, colours and shapes.','Choose a letter on the map. The circles mark locations inside candidate countries. North is up.','December 2026 practice set. Ordinary official road imagery only. Coverage changes over time.','Combine pole illustrations and written field observations. Landscapes often cross borders.','Compare two options. Photos load from Wikimedia Commons. If a photo is unavailable, you get a written clue.','The clock allows five minutes, plus time to finish your last question.','Missed and scheduled clues from all topics.','These examples are kept out of ordinary practice and guides. A question retires from this assessment once answered. Results are tracked separately on this device.']
- return '<a href="#home">← Academy</a><h1>'+title+'</h1><p>'+desc+' '+notes[i]+'</p>'+
+ const notes=['','Identify the language on 60 signs across 20 languages.','Read traffic direction and match countries to driving rules.','A web suffix identifies a registry. Confirm your location with other clues.','These are simplified examples. Look for combinations of markings, colours and shapes.','Choose a letter on the map. The circles mark locations inside candidate countries. North is up.','December 2026 practice set. Ordinary official road imagery only. Coverage changes over time.','Read written field observations. Landscapes often cross borders.','Compare two options. Photos load from Wikimedia Commons. If a photo is unavailable, you get a written clue.','The clock allows five minutes, plus time to finish your last question.','Missed and scheduled clues from all topics.','These examples are kept out of ordinary practice and guides. A question retires from this assessment once answered. Results are tracked separately on this device.']
+ return '<a href="#home">← Academy</a><h1>'+title+'</h1><p>'+desc+' '+(notes[i]||'')+'</p>'+
  (session?'':'<button class="secondary" onclick="openGuide('+i+')">'+(i===2?'Explore the driving map':'Open guide')+'</button>')+
  '<h2>'+(i===0?'Choose a deck':groups.length?'Choose a topic':'Practice')+'</h2>'+
  (i===0?decks.map(([name,size,detail],j)=>'<a class="deck" href="#scripts/play/'+j+'"><strong>'+name+' →</strong><small>'+size+'</small><small>'+detail+'</small></a>').join(''):
  '<a class="deck" href="#'+id+'/play"><strong>'+(groups.length?'Mix topics':i===9?'Start session':i===10?'Start review':i===11?'Start assessment':'Start practice')+' →</strong></a>'+
- groups.map((g,j)=>'<a class="deck" href="#'+id+'/play/'+(j+1)+'">'+g+' →</a>').join(''))+
+ groups.map((g,j)=>'<a class="deck" href="#'+id+'/play/'+(j+(i===7?2:1))+'">'+g+' →</a>').join(''))+
  (i===11?'<small>Read the explanation after each choice. You can review mistakes in the summary, but each assessment item is scored only once.</small>':'<small>Read the explanation after each choice. Retry your misses at the end.</small>')
 }
 function moreGuide(i){
  const bank=practiceBank(i)
+ if(i===12)return '<p>Compare the shaft first, then the markings near the ground. These are simplified drawings of typical examples. Look for supporting clues before choosing a country.</p><div class="polegrid">'+bank.map(q=>'<article><b>'+q.r.s+'</b>'+q.art+'<strong>'+q.feature+'</strong><p>'+q.r.t+'</p></article>').join('')+'</div>'
  if(i===3)return '<p>Read the final part of the address. Country codes can be used outside their home region.</p>'+domainGroups.map((g,j)=>'<h3>'+['Europe','Asia','Americas','Africa & Oceania'][j]+'</h3><div class="pairs">'+g.map(([code,c])=>'<div class="pair"><b>.'+code+'</b> · '+c+'</div>').join('')+'</div>').join('')
  if(i===5)return '<p>Each dot sits in a country. Use coastlines and borders to orient yourself. In city mode, the correct marker is the city’s location.</p>'+mapGroups.map(group=>'<article>'+mapArt({points:group},group.map(p=>({v:label(p[0])})))+group.map((p,j)=>'<p><b>'+ 'ABCD'[j]+' · '+p[1]+', '+label(p[0])+'</b><br>'+p[5]+'. Borders '+label(p[4])+'.</p>').join('')+'</article>').join('')
  if(i===6)return '<p>Substantial official road coverage, December 2026. Availability varies by road. <a href="https://www.plonkit.net/guide" target="_blank" rel="noopener">Check the current guide</a>.</p>'+coverageRows.map(([c,a,t])=>'<article><b>'+c+' · '+a+'</b><p>'+t+'</p></article>').join('')
@@ -103,16 +107,17 @@ function moreGuide(i){
 }
 function route(){
  guide.close();stopClock()
- const [where,arg,variant]=location.hash.slice(1).split('/')
+ let [where,arg,variant]=location.hash.slice(1).split('/')
+ if(where==='field'&&arg==='play'&&variant==='1'){where='poles';variant=''}
  game=games.findIndex(g=>g[0]===where)
  const playing=game>=0&&arg==='play'
  hub.hidden=playing;play.hidden=!playing;locked=true
  if(playing){
   deck=game===0?Number(variant)||0:0
   if(!decks[deck])deck=0
-  focusGroup=[4,5,7].includes(game)?unique(practiceBank(game).map(q=>q.group))[Number(variant)-1]||'':''
-  back.href='#'+(game>=9?'home':where)
-  back.textContent='← '+(game>=9?'Academy':games[game][1])
+  focusGroup=[4,5,7].includes(game)?unique(practiceBank(game).map(q=>q.group))[Number(variant)-(game===7?2:1)]||'':''
+  back.href='#'+((game>=9&&game<=11)?'home':where)
+  back.textContent='← '+((game>=9&&game<=11)?'Academy':games[game][1])
   mode.textContent=game===0?decks[deck][0]:focusGroup||games[game][1]
   help.hidden=game===11
   start()
@@ -161,7 +166,7 @@ function stats(){
  bar.innerHTML=(daily?results:rounds).map((_,i)=>'<i style="background:'+(i<results.length?results[i]?'#319669':'#d6704e':index===i?'#ffb42c':'')+'"></i>').join('')
 }
 function show(){
- locked=false;feedback.hidden=next.hidden=true;stats()
+ options.hidden=false;locked=false;feedback.hidden=next.hidden=true;stats()
  current=rounds[index];started=now()
  const {r,sign,geo,opts,traffic:flow,art,points}=current
  const skill=current.skill??game
@@ -177,6 +182,7 @@ function show(){
   note.textContent=points?'Tap a marker or the matching letter.':skill===1?'Choose the language. Countries are examples.':skill===2?'Assume a normal two-way road.':current.repeat?'One more look at an earlier clue.':''
   answers=[r.s]
   draw(opts.map(([v,country,script,tip])=>({v,country,script,tip})))
+  if(current.clues)revealClues(current)
   return
  }
 question.textContent=geo?'Where could you see this sign?':'Which script is on the top line?'
@@ -263,7 +269,7 @@ function draw(choices){
  })
 }
 function guess(b,tip){
- if(locked)return
+ if(locked||options.hidden)return
  locked=true
  const ok=answers.includes(b.value)
  results.push(ok);stats()
@@ -312,7 +318,7 @@ function finish(){
 onhashchange=route
 onkeydown=e=>{
  if(guide.open||play.hidden||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
- if(!locked&&/^[abcd]$/i.test(e.key))options.children['abcd'.indexOf(e.key.toLowerCase())]?.click()
+ if(!locked&&!options.hidden&&/^[abcd]$/i.test(e.key))options.children['abcd'.indexOf(e.key.toLowerCase())]?.click()
  else if(locked&&e.key==='Enter'&&(!e.target.closest('button,a')||e.target===next)){e.preventDefault();next.click()}
 }
 route()

@@ -15,8 +15,15 @@ Play a short round, read the explanation after every choice, then retry any miss
 | [Road clues](https://ironbar.github.io/geoguessr-academy/#roads) | Inspect 24 illustrated plates, bollards, road markings and traffic signs. |
 | [Map skills](https://ironbar.github.io/geoguessr-academy/#geography) | Tap markers to locate countries, cities or a country sharing a border. |
 | [Street View coverage](https://ironbar.github.io/geoguessr-academy/#coverage) | Distinguish substantial road networks from individual panoramas in 18 places. |
-| [Streets and landscapes](https://ironbar.github.io/geoguessr-academy/#field) | Identify poles from illustrations and architecture, vegetation and terrain from written observations. |
+| [Streets and landscapes](https://ironbar.github.io/geoguessr-academy/#field) | Identify architecture, vegetation and terrain from written observations. |
 | [Country duels](https://ironbar.github.io/geoguessr-academy/#duels) | Pick between two countries in seven pairs. Each reveal captions a photo and explains the clue. |
+| [Utility poles](https://ironbar.github.io/geoguessr-academy/#poles) | Compare six illustrated pole designs, including warning stripes, perforated shafts and Stobie poles. |
+| [Flag pairs](https://ironbar.github.io/geoguessr-academy/#flags) | Compare stripe colours and order in 12 schematic flags. |
+| [Calling codes](https://ironbar.github.io/geoguessr-academy/#phone) | Match 36 international phone prefixes to countries. |
+| [Country outlines](https://ironbar.github.io/geoguessr-academy/#outlines) | Recognize 16 silhouettes derived from the map data. |
+| [Sun and shadows](https://ironbar.github.io/geoguessr-academy/#sun) | Read a rotated compass and infer the hemisphere at solar noon outside the tropics. |
+| [Region guessing](https://ironbar.github.io/geoguessr-academy/#regions) | Locate 12 regions in Spain, Australia and Canada. |
+| [Clue combiner](https://ironbar.github.io/geoguessr-academy/#combine) | Weigh three successive observations before choosing a country. |
 
 ## Practice and retention
 

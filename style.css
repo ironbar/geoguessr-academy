@@ -14,3 +14,11 @@
 .photo{position:relative;text-align:center;background:#173d35;border-radius:18px;overflow:hidden}.photo img{display:block;width:100%;height:clamp(190px,33vh,370px);object-fit:contain}.photo div{padding:45px 20px;font-size:20px;color:white}.photo b{position:absolute;bottom:8px;left:10px;border-radius:10px;background:#ffda76;padding:5px 12px;font-size:14px}.photo+small,small a{text-decoration:underline;overflow-wrap:anywhere}
 progress{accent-color:#247759;width:100%;height:12px}#bar{overflow:hidden}#play .row{flex-wrap:wrap}#feedback a{color:inherit}
 @media(max-width:680px){.subjects{grid-template-columns:1fr}.subject{display:grid;grid-template-columns:48px 1fr;gap:0 12px}.subject .title{grid-column:1/-1;display:flex;align-items:center;gap:12px;width:100%;min-height:44px}.subject .badge{width:48px;margin:0}.subject .actions,#hub .subject p{grid-column:2}.dailyhero{padding:20px}#hub .dailyhero p{max-width:96%}.tools a{font-size:14px}.webcard.field{font-size:19px}#hub .row strong{font-size:16px}}
+.outline{background:#cce5ec;width:100%;height:clamp(180px,32vh,310px);border-radius:18px}
+.trail{background:#e5eee1;border-radius:16px;padding:8px 16px;margin-bottom:10px}
+.trail div{display:flex;gap:12px;padding:12px 0;align-items:center;line-height:1.4}
+.trail div+div{border-top:1px solid #bdcebe}
+.trail b{background:#174c40;color:white;min-width:28px;text-align:center;line-height:28px;border-radius:50%}
+.polegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.polegrid article{min-width:0}.polegrid svg{width:100%;border-radius:10px}.polegrid p{font-size:14px;line-height:1.45}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.shortcuts a{font-size:14px;padding:9px 13px;background:#fffefa;border:1px solid #ccd7ce;border-radius:12px}

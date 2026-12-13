@@ -4,7 +4,7 @@ const topics = [
  ['roads','Road clues','Compare plates, roadside posts, painted lines and signs.'],
  ['geography','Map skills','Locate countries, borders and cities on a regional map.'],
  ['coverage','Street View coverage','Separate broad road imagery from isolated panoramas.'],
- ['field','Streets & landscapes','Study poles, buildings, vegetation and terrain.'],
+ ['field','Streets & landscapes','Study buildings, vegetation and terrain.'],
  ['duels','Country duels','Compare two countries using photographs and reveal the clue.'],
  ['daily','Daily practice','Five minutes of mixed practice.'],
  ['review','Review','Revisit missed and due clues.'],

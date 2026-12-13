@@ -46,6 +46,8 @@ function illustration(kind,k){
   a+=line('M0 14Q105 45 194 44Q330 68 540 22M0 52Q120 81 346 44Q415 58 540 55',dark,2)
   a+=rect(255,10,30,248,k==='tag'?'#926440':'#a29e91')+rect(265,10,20,248,k==='tag'?'#724732':'#85837d')
   a+=line('M181 44H359',dark,8)
+  if(k==='vertical'){a+=rect(249,128,42,92,dark);for(let x=253;x<290;x+=13)a+=rect(x,128,6,92,yellow)}
+  if(k==='stobie'){a+='<path d="M257 12H283L294 260H246Z" fill="#c6bca9"/>'+line('M257 10L246 260M283 10L294 260',dark,7);for(let y=27;y<258;y+=35)a+='<circle cx="270" cy="'+y+'" r="4" fill="#52585a"/>'}
   if(k==='holes')for(let y=51;y<249;y+=29)a+=rect(262,y,15,23,y<120?'#bde3e6':y<150?'#80ab83':'#477963',2)
   if(k==='tag')a+=rect(257,154,25,38,blue)+txt(270,177,'36',11,white)
   if(k==='brace')a+=line('M190 44L270 98 350 44',dark,6)+rect(261,109,18,148,'#686864')

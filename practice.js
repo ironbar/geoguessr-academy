@@ -25,11 +25,12 @@ function practiceBank(i){
  case 4:return roadData.map(r=>visualCard(4,r))
  case 5:return geoSet()
  case 6:return coverageRows.map(coverageCard)
- case 7:return fieldData.map(r=>visualCard(7,r))
+ case 7:return fieldData.filter(r=>r[0]!=='Utility pole').map(r=>visualCard(7,r))
  case 8:return duels.map(duelCard)
+ default:return newBanks[i-12]()
  }
 }
-function allPractice(){return Array.from({length:9},(_,i)=>practiceBank(i)).flat()}
+function allPractice(){return practiceIds.flatMap(practiceBank)}
 function examBank(){
  const extra=[
  ['Spain','Spanish','Avenida de la Constitución'],['Estação','Portuguese','Praça do Comércio'],['France','French','Rue de la République'],['Italia','Italian','Piazza del Duomo'],
@@ -52,7 +53,7 @@ function build(){
  if(game===11)return shuffle(examBank()).slice(0,10)
  if(game===10)return pick(allPractice().filter(q=>due(q)||recorded(q)?.lastMiss),10)
  if(game===9){
-  const groups=Array.from({length:9},(_,i)=>pick(practiceBank(i),12))
+  const groups=practiceIds.map(i=>pick(practiceBank(i),12))
   const queue=[]
   while(groups.some(g=>g.length)){
    const batch=groups.filter(g=>g.length).map(g=>g.shift())
