@@ -50,13 +50,35 @@ const decks=[
  ['Advanced','57 signs · 19 clue groups','Compare similar shapes and country-specific spellings, including Lao, Khmer, Ukrainian ї and Czech ř.']
 ]
 const resources=[
- ['Plonk It','https://www.plonkit.net/guide','Country guides','Pick a country you missed and study its signs, roads and regional differences.'],
- ['GeoTrainer','https://www.geotrainer.net/','Quick practice','Try timed drills on scripts, bollards, pedestrian crossings and domains.'],
- ['Learnable Meta','https://learnablemeta.com/docs','Street View practice','Use annotated locations to practice spotting clues in context. The guide explains the optional browser script.'],
- ['GeoHints','https://geohints.com/countries/us/licensePlates','Photo reference','Compare US state license plates and front plate rules.'],
- ['World Standards','https://www.worldstandards.eu/cars/list-of-left-driving-countries/','Driving reference','Look up traffic direction for countries and territories, including small islands.'],
- ['Natural Earth','https://www.naturalearthdata.com/','Map data','Explore the public-domain map data behind the driving guide.']
+ ['Study a country',[
+  ['Plonk It','https://www.plonkit.net/guide','Country guides','Missed a round in Brazil? Pick it on the map to learn what gives the country away, then compare clues that narrow it down to a region.','plonkit','World map and country search'],
+  ['GeoHints','https://geohints.com/countries/us/licensePlates','US plates','Compare plate colors and designs by state. Check which states require front plates when the lettering is too blurry to read.',null]
+ ]],
+ ['Practice spotting clues',[
+  ['GeoTrainer','https://www.geotrainer.net/','Quick drills','Pick one skill, such as languages or bollards, and repeat it. Start untimed to learn the differences, then try a 60-second sprint.','geotrainer','Regional filters and timed practice options'],
+  ['Learnable Meta','https://learnablemeta.com/docs','Street View practice','Learn where to look in a full street scene. A browser userscript adds explanations at selected locations in GeoGuessr. This link opens the setup guide.','learnable','Installation and map guides']
+ ]],
+ ['Check a detail',[
+  ['World Standards','https://www.worldstandards.eu/cars/list-of-left-driving-countries/','Driving side','Use the color-coded map to spot neighboring countries that drive on opposite sides. The list also covers small islands and territories.','driving','Driving-side guide and world map'],
+  ['IANA','https://www.iana.org/domains/root/db','Domain registry','Spotted a website ending in .sk on a van? Search the suffix in the official registry and open its entry to see the territory it belongs to.','iana','Searchable top-level domain table'],
+  ['Natural Earth','https://www.naturalearthdata.com/','Downloadable maps','Make your own study map with public-domain borders, roads and terrain. These are the source data for the Academy’s driving map.','earth','Map layers and download options']
+ ]]
 ]
+function resourcePage(){
+ const groups=resources.map(([title,items])=>'<h2>'+title+'</h2>'+items.map(([name,url,tag,summary,id,alt])=>
+  '<article class="reference">'+(id?'<button class="preview" aria-label="Enlarge '+name+' screenshot" onclick="showPreview(this)"><img loading="lazy" src="previews/'+id+'.jpg" alt="'+alt+'"><span aria-hidden="true">⤢</span></button>':'')+
+  '<div><div class="kicker">'+tag+'</div><a href="'+url+'" target="_blank" rel="noopener noreferrer">'+name+' ↗</a><p>'+summary+'</p></div></article>'
+ ).join('')).join('')
+ return '<a href="#home">← Academy</a><h1>Additional resources</h1><p>Tap a screenshot to enlarge it or a site name to open it in a new tab.</p>'+groups+
+ '<small>Site previews show the linked websites. Each screenshot belongs to its respective publisher.</small><details class="credits"><summary>Academy photo credits</summary><p>Photographs from Wikimedia Commons. Source and license links also appear after answering.</p>'+photos.map((_,i)=>photoCredit(i)).join('')+'<h2>Utility poles</h2>'+Object.keys(polePhotos).map(poleCredit).join('')+'</details>'
+}
+function showPreview(button){
+ const shot=button.querySelector('img')
+ previewImage.src=shot.src
+ previewImage.alt=shot.alt
+ previewTitle.textContent=button.closest('article').querySelector('a').textContent.replace(' ↗','')
+ previewDialog.showModal()
+}
 games.push(...topics)
 function road(keep){
  const away=keep==='Left'?200:400
@@ -106,7 +128,7 @@ function moreGuide(i){
  return '<p>These examples narrow the possibilities. Check other clues before committing to a country.</p>'+bank.map(q=>'<article><b>'+q.sign+' · '+q.r.s+'</b><div class="example">'+q.art+'</div><p>'+q.r.t+'</p>'+(i===8?photoCredit(q.photo):'')+'</article>').join('')
 }
 function route(){
- guide.close();stopClock()
+ guide.close();previewDialog.close();stopClock()
  let [where,arg,variant]=location.hash.slice(1).split('/')
  if(where==='field'&&arg==='play'&&variant==='1'){where='poles';variant=''}
  game=games.findIndex(g=>g[0]===where)
@@ -122,7 +144,7 @@ function route(){
   help.hidden=game===11
   start()
  }else if(where==='resources'){
-  hub.innerHTML='<a href="#home">← Academy</a><h1>Additional resources</h1><p>External guides and references</p>'+resources.concat([['IANA','https://www.iana.org/domains/root/db','Domain registry','Check country codes in the root zone database.']]).map(([name,url,kind,desc])=>'<a class="deck" href="'+url+'" target="_blank" rel="noopener noreferrer"><div class="kicker">'+kind+'</div><strong>'+name+' ↗</strong><small>'+desc+'</small></a>').join('')+'<h2>Photo credits</h2><p>Unmodified photographs from Wikimedia Commons. Source and license links appear below each photo after answering.</p>'+photos.map((_,i)=>photoCredit(i)).join('')+'<h2>Utility poles</h2>'+Object.keys(polePhotos).map(poleCredit).join('')
+  hub.innerHTML=resourcePage()
  }else hub.innerHTML=where==='progress'?progress():game>=0?menu(game):home()
  scrollTo(0,0)
 }

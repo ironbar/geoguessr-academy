@@ -37,6 +37,7 @@ function exercise(q){
 }
 for(const hash of ['#home','#resources','#scripts','#scripts/play/0','#scripts/play/1','#scripts/play/2','#languages/play','#driving/play']){
  location.hash=hash;route()
+ if(hash==="#resources"){assert.equal((hub.innerHTML.match(/class="reference"/g)||[]).length,7);const shots=[...hub.innerHTML.matchAll(/src="(previews[^"]+)"/g)];assert.equal(shots.length,6);for(const [,path] of shots)assert(fs.statSync(path).size>10000)}
  if(!play.hidden){assert.equal(rounds.length,10);openGuide(game);assert(pages.innerHTML.length>200)}
 }
 game=0
@@ -66,6 +67,7 @@ assert.equal(examBank().length,0)
 console.log('Unseen',hiddenSet.length)
 for(const hash of ['#progress','#domains/play','#roads/play/2','#geography/play/3','#field/play','#duels/play','#coverage/play','#daily/play']){
  location.hash=hash;route()
+ if(hash==="#resources"){assert.equal((hub.innerHTML.match(/class="reference"/g)||[]).length,7);const shots=[...hub.innerHTML.matchAll(/src="(previews[^"]+)"/g)];assert.equal(shots.length,6);for(const [,path] of shots)assert(fs.statSync(path).size>10000)}
  if(!play.hidden){
   const initial=current
   const n=rounds.length

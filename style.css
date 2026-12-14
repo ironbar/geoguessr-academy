@@ -34,3 +34,18 @@ button.polephoto{display:block;position:relative;overflow:hidden;width:100%;padd
 .poletip{display:flex;align-items:center;gap:12px;margin-top:10px}
 .poletip svg{width:44%;max-width:185px;border-radius:10px}
 @media(max-width:540px){.polegrid{grid-template-columns:1fr}}
+#hub .reference{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:18px;background:#fffefa;border:1px solid #d7ded3;border-radius:18px;padding:16px;margin:10px 0}
+.reference a{display:inline-block;font-size:21px;margin:2px 0}
+#hub .reference p{font-size:15px;margin:3px 0 0;line-height:1.45}
+button.preview{position:relative;padding:0;overflow:hidden;border-radius:10px;cursor:zoom-in;width:100%;border:1px solid #cad6ca}
+.preview img{display:block;width:100%;aspect-ratio:1180/740}
+.preview span{position:absolute;bottom:5px;right:5px;color:white;background:#173d35;padding:2px 7px;font-size:18px}
+#previewDialog{width:min(97%,1220px);max-width:98vw}
+#previewDialog img{display:block;width:100%;min-width:min(720px,85vw)}
+.credits{margin:24px 0;border-top:1px solid #cad6ca;padding:14px 0;overflow-wrap:anywhere}
+.credits summary{font-weight:bold;cursor:pointer}
+@media(max-width:560px){
+ #hub .reference{grid-template-columns:1fr;gap:10px;padding:13px}
+ .reference .preview{grid-row:2}
+}
+#hub .reference>div:only-child{grid-column:1/-1}
